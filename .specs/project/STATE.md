@@ -25,6 +25,7 @@ Fase: spec do MVP (nenhuma feature implementada)
 | 2026-12-09 | Gate: estorno em produto inativo permitido (com motivo e validação de saldo) | Resposta B02 do Maestro | Histórico corrigível sem reabrir operação | M4 |
 | 2026-12-09 | Gate: categoria/fornecedor em uso não exclui; usuário sem exclusão/inativação | Respostas B03/B04 | Mais restritivo, preserva histórico | M3 |
 | 2026-12-09 | Suíte roda em MySQL real (`estoquepro_test`), não SQLite | Exercita CHECK, `lockForUpdate` e colação | Exige container/volume recriável | — |
+| 2026-12-09 | Conexão MySQL com `DB_TIMEZONE=-03:00` (fuso da app) | `TIMESTAMP` armazena UTC e filtros de período usam hora local | Se `APP_TIMEZONE` mudar, ajustar `DB_TIMEZONE` | M6 |
 
 ## Bloqueios ativos
 
@@ -43,6 +44,8 @@ Fase: spec do MVP (nenhuma feature implementada)
   `Accept` retornava 500 em vez de 401.
 - 2026-12-09 — Parser BRL: `1.234` é milhar (123400 centavos), não decimal; o teste do
   navegador não pegava esse caso, por isso o parser ganhou regra explícita.
+- 2026-12-09 — Timestamps locais rotulados como UTC causavam janela de 3h nos relatórios;
+  teste de movimentação às 00:30 no fuso da app cobre a regressão.
 
 ## Deferred ideas
 
@@ -62,6 +65,6 @@ Fase: spec do MVP (nenhuma feature implementada)
 ## Sessão atual
 
 **Última atividade:** 2026-12-09
-**Feature em progresso:** nenhuma — M3 concluído, aguardando gate do Maestro
-**Próxima ação:** após ok, iniciar M4 (estoque: entrada, saída, estorno, reconciliação) — T18–T23.
+**Feature em progresso:** nenhuma — M4 concluído, aguardando gate do Maestro
+**Próxima ação:** após ok, iniciar M5 (alertas de mínimo e dashboard) — T24–T25.
 **Contexto a carregar:** `PROJECT.md`, `ROADMAP.md`, `features/mvp/spec.md`, `features/mvp/tasks.md`.

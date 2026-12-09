@@ -11,7 +11,7 @@ Estratégia: fatias verticais por regra de negócio, teste antes do próximo gat
 | M1 | Scaffold | API + web + MySQL rodando local; README real | `docker compose up`, `php artisan test`, `npm run build` | **concluído em 2026-12-09** |
 | M2 | Auth & papéis | Login/logout/me por token, middleware de papel, CRUD de usuários | testes 401/403 | **concluído em 2026-12-09** |
 | M3 | Catálogo | Categorias, fornecedores, produtos, SKU, preços, margem, exclusão/inativação, busca 20 | RN2.1, RN2.6, RN2.7, RN2.8, RN2.10 verdes | **concluído em 2026-12-09** |
-| M4 | Estoque | Entrada, saída com lock, estorno, imutabilidade, reconciliação | RN2.2, RN2.3, RN2.4 verdes + teste de concorrência | pendente |
+| M4 | Estoque | Entrada, saída com lock, estorno, imutabilidade, reconciliação | RN2.2, RN2.3, RN2.4 verdes + teste de concorrência | **concluído em 2026-12-09** |
 | M5 | Alertas & dashboard | Lista de mínimo + KPIs | RN2.5 verde | pendente |
 | M6 | Relatórios & CSV | 4 relatórios + exportação | RN2.9 + CSV verdes | pendente |
 | M7 | Frontend completo | Telas de auth, catálogo, movimentações, dashboard, relatórios, usuários | fluxo ponta a ponta manual | pendente |
@@ -47,7 +47,11 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
   fornecedores e produtos; SKU normalizado e único (inclusive inativo), margem com
   confirmação, exclusão/inativação, busca 20 fixo; smoke de API (SKU dup, margem,
   em-uso, 403 operador) e E2E de catálogo 23/23; build/lint verdes.
-  Próximo: M4 (estoque).
+- **M4 (2026-12-09):** 91 testes / 440 assertions em MySQL; entrada/saída com lock
+  (`lockForUpdate`), saldo insuficiente 422 sem escrita, histórico imutável, estorno
+  integral/único, `stock:reconcile` (divergência 999→3, exit 1; `--fix` exit 0),
+  harness de concorrência 5/5 (1 sucesso + 1 SALDO_INSUFICIENTE, saldo final 3),
+  E2E de movimentações 29/29; timestamps UTC corrigidos. Próximo: M5 (dashboard e alertas).
 
 ## Fora do roadmap (deferred)
 

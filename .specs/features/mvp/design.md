@@ -239,8 +239,10 @@ Códigos: `VALIDACAO`, `SKU_DUPLICADO`, `SALDO_INSUFICIENTE`, `MOTIVO_OBRIGATORI
 
 ### Timezone e dinheiro
 
-- `APP_TIMEZONE` (default `America/Fortaleza`); conexão MySQL em `+00:00`; timestamps em UTC.
-- Escrita usa `now()` UTC; relatórios convertem `from`/`to`/`month` no fuso da app.
+- `APP_TIMEZONE` (default `America/Fortaleza`); conexão MySQL com `DB_TIMEZONE`
+  (default `-03:00`) no fuso da app, para que colunas `TIMESTAMP` armazenem UTC internamente.
+- Escrita usa `now()` no fuso da app; o MySQL converte para UTC. Relatórios montam
+  `from`/`to`/`month` no fuso da app (sem conversão dupla).
 - API devolve ISO 8601; CSV usa `DD/MM/AAAA HH:MM` no fuso da app.
 - Dinheiro sempre inteiro em centavos; UI converte na borda; CSV formata com vírgula.
 

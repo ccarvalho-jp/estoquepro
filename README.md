@@ -119,10 +119,10 @@ comando não inventa movimentos.
 
 ## Status
 
-**M3 — catálogo**: autenticação com papéis, CRUD de usuários, categorias,
-fornecedores e produtos (SKU único, preços em centavos, margem com confirmação,
-exclusão segura/inativação), busca por nome/SKU/categoria com 20 fixo e telas de
-catálogo na SPA. Movimentações, dashboard e relatórios ainda não estão implementados.
+**M4 — movimentações**: catálogo completo (SKU, margem, inativação, busca 20) +
+entradas/saídas com validação de saldo e lock, histórico imutável, estorno por
+movimentação inversa, comando `stock:reconcile` e telas de movimentações.
+Dashboard e relatórios ainda não estão implementados.
 
 ## Especificação
 
