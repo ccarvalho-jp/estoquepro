@@ -89,9 +89,10 @@ volume com `docker compose down -v && docker compose up -d db`.
 
 ## Status
 
-**M1 — scaffold**: MySQL via Docker, API Laravel com `/api/health`, schema inicial
-(migrations), seeders/factories de demonstração e shell React. As features do MVP
-(auth, catálogo, movimentações, dashboard, relatórios) ainda não estão implementadas.
+**M2 — autenticação e papéis**: MySQL via Docker, scaffold da API + schema/seeders,
+`/api/health`, login/logout/me com Sanctum, middleware de papel, CRUD de usuários
+(admin) e SPA com login, sessão e guards. Catálogo, movimentações, dashboard e
+relatórios ainda não estão implementados.
 
 ## Especificação
 
