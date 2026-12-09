@@ -48,17 +48,21 @@ export class ApiClient {
   }
 
   async request<T>(path: string, options: ApiRequestOptions = {}): Promise<T> {
+    const response = await this.requestResponse(path, options)
+    if (response.status === 204) return undefined as T
+    return await response.json() as T
+  }
+
+  async requestResponse(path: string, options: ApiRequestOptions = {}): Promise<Response> {
     const headers = new Headers(options.headers)
-    headers.set('Accept', 'application/json')
+    if (!headers.has('Accept')) headers.set('Accept', 'application/json')
     if (options.body !== undefined) headers.set('Content-Type', 'application/json')
     const token = this.getToken()
     if (token) headers.set('Authorization', `Bearer ${token}`)
 
     const response = await fetch(`${this.baseUrl}${path}`, { ...options, headers })
-    if (response.status === 204) return undefined as T
-
-    const body: unknown = await response.json().catch(() => null)
     if (!response.ok) {
+      const body: unknown = await response.json().catch(() => null)
       const errorBody = typeof body === 'object' && body !== null ? body as ApiErrorBody : {}
       if (response.status === 401) {
         this.clearToken()
@@ -66,7 +70,7 @@ export class ApiClient {
       }
       throw new ApiError(response.status, errorBody.code, errorBody.message ?? response.statusText, errorBody.details, errorBody.errors)
     }
-    return body as T
+    return response
   }
 }
 

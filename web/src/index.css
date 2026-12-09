@@ -70,6 +70,11 @@ th { color: #596579; font-size: .82rem; text-transform: uppercase; }
 .section-head h2 { font-size: 1.25rem; }
 .row-warning { background: #fffaeb; }
 .deficit { color: #8a3412; font-weight: 700; }
+.tabs { display:flex; gap:.25rem; border-bottom:1px solid #d7dce4; margin:1rem 0; overflow-x:auto; }
+.tab { border:0; border-bottom:3px solid transparent; background:transparent; padding:.75rem; color:#596579; font:inherit; cursor:pointer; white-space:nowrap; }
+.tab.active { color:#174ea6; border-color:#174ea6; font-weight:600; }
+.report-summary { margin:1rem 0; padding:.75rem; background:#fff; border:1px solid #e3e7ed; border-radius:5px; }
+.money-pos { color:#166534; } .money-neg { color:#b42318; }
 
 @media (max-width: 700px) {
   .topbar { align-items: flex-start; flex-wrap: wrap; gap: .75rem; padding: 1rem; }
