@@ -6,17 +6,72 @@ acabando e o que não vende — sem planilha e sem perder dinheiro.
 ## Problema
 
 Pequenos negócios perdem dinheiro porque não sabem o que está em estoque, o que
-está próximo do fim e quais produtos não giram. O EstoquePro centraliza catálogo,
-movimentações e alertas em um painel simples.
+está próximo do fim e quais produtos não giram. Planilhas desatualizadas escondem
+ruptura, excesso e capital parado.
+
+## Público e proposta
+
+| Ator | O que faz |
+|---|---|
+| **Administrador** | Gerencia usuários, catálogo, preços, alertas e relatórios. |
+| **Operador (estoquista)** | Registra entradas/saídas e consulta estoque, dashboard e relatórios; não altera preços nem gerencia usuários. |
+
+O EstoquePro registra cada entrada/saída como um fato imutável, mantém o saldo
+consistente e transforma o histórico em alertas e relatórios acionáveis.
 
 ## Stack
 
 - **API:** Laravel 12 · PHP 8.2 · Laravel Sanctum (tokens)
-- **Web:** React 19 + Vite + TypeScript
+- **Web:** React 19 · Vite · TypeScript
 - **Banco:** MySQL 8
 - **Ambiente local:** Docker Compose (MySQL) + `api/` + `web/`
+- **Arquitetura:** monorepo, API stateless + SPA
 
-## Como rodar (local)
+## Screenshots
+
+### Desktop
+
+| Dashboard | Produtos |
+|---|---|
+| <img src="docs/screenshots/dashboard.png" width="420" alt="Dashboard com KPIs e alertas"> | <img src="docs/screenshots/produtos.png" width="420" alt="Lista de produtos com busca e paginação"> |
+| **Movimentações** | **Relatórios** |
+| <img src="docs/screenshots/movimentacoes.png" width="420" alt="Histórico de movimentações e estorno"> | <img src="docs/screenshots/relatorios.png" width="420" alt="Relatórios com filtros e CSV"> |
+| **Usuários (admin)** | **Login** |
+| <img src="docs/screenshots/usuarios.png" width="420" alt="Gestão de usuários"> | <img src="docs/screenshots/login.png" width="420" alt="Tela de login"> |
+
+### Mobile
+
+| Dashboard | Produtos | Movimentações |
+|---|---|---|
+| <img src="docs/screenshots/dashboard-mobile.png" width="220" alt="Dashboard mobile"> | <img src="docs/screenshots/produtos-mobile.png" width="220" alt="Produtos em cards no mobile"> | <img src="docs/screenshots/movimentacoes-mobile.png" width="220" alt="Movimentações no mobile"> |
+| **Relatórios** | **Usuários** | **Navegação** |
+| <img src="docs/screenshots/relatorios-mobile.png" width="220" alt="Relatórios no mobile"> | <img src="docs/screenshots/usuarios-mobile.png" width="220" alt="Usuários no mobile"> | <img src="docs/screenshots/nav-mobile.png" width="220" alt="Menu lateral mobile"> |
+
+### Ações e formulário de produto
+
+| Ações de produto | Formulário de produto |
+|---|---|
+| <img src="docs/screenshots/acoes-produto.png" width="420" alt="Ações de produto: editar, excluir, inativar"> | <img src="docs/screenshots/produto-form.png" width="420" alt="Formulário de produto com margem"> |
+
+## Funcionalidades do MVP
+
+- **Autenticação e papéis:** login/logout/me com token Sanctum; admin e operador;
+  rotas de escrita protegidas no backend e na UI.
+- **Catálogo:** CRUD de categorias, fornecedores e produtos; SKU único normalizado;
+  preços em centavos; margem abaixo do custo com confirmação registrada;
+  exclusão apenas sem movimentações, inativação preservando histórico.
+- **Movimentações:** entrada e saída com validação de saldo e lock transacional;
+  motivo obrigatório em saída; histórico imutável; estorno integral por movimento
+  inverso; produto inativo não recebe movimento novo, mas permite estorno.
+- **Alertas e dashboard:** produtos ativos com saldo `<=` mínimo (inclusive mínimo
+  zero), ordenados por déficit; KPIs de ativos, valor de estoque, alertas e
+  movimentos do dia; últimos 10 movimentos.
+- **Relatórios e CSV:** posição de estoque, movimentações por período, abaixo do
+  mínimo e mais saídas do mês; JSON paginado em 20 e CSV completo com os mesmos
+  filtros.
+- **Usuários:** gestão exclusiva do admin, sem exclusão/inativação no MVP.
+
+## Como rodar do zero
 
 Pré-requisitos: Docker + Docker Compose, PHP 8.2 + Composer, Node 20+.
 
@@ -50,11 +105,6 @@ curl http://localhost:8000/api/health
 # {"status":"ok","db":"ok"}
 ```
 
-O seed de demonstração roda apenas em `local` com `SEED_DEMO=true` e usa as
-credenciais `DEMO_*` de `api/.env` (padrão do exemplo:
-`admin@estoquepro.local` / `password` e `operador@estoquepro.local` / `password`).
-Para um admin fora do seed: `php artisan user:create-admin`.
-
 ### 3. Web (React)
 
 ```bash
@@ -67,7 +117,16 @@ npm run dev
 Abra http://localhost:5173. A API padrão é `http://localhost:8000/api`
 (`VITE_API_URL`).
 
-### 4. Testes e build
+### Credenciais de demonstração
+
+O seed só roda em `local` com `SEED_DEMO=true` (padrão do `.env.example`):
+
+- Admin: `admin@estoquepro.local` / `password`
+- Operador: `operador@estoquepro.local` / `password`
+
+Para um admin fora do seed: `php artisan user:create-admin`.
+
+## Testes e verificação
 
 A suíte da API roda em **MySQL real** (não SQLite), no banco `estoquepro_test`,
 para exercitar `CHECK`, `lockForUpdate` e a colação do banco. O container cria
@@ -80,24 +139,25 @@ docker compose down -v
 docker compose up -d db
 docker compose ps   # healthy
 
-cd api && php artisan test
+cd api && php artisan test   # 121 testes / 641 asserções
+cd api && php artisan stock:reconcile
 cd web && npm run build
+cd web && npm run lint
 ```
 
-Se o banco `estoquepro_test` não existir (volume criado antes do M1.1), recrie o
-volume com `docker compose down -v && docker compose up -d db`.
+Concorrência real (duas conexões disputando o mesmo produto):
 
-Para validar a concorrência de movimentações (duas conexões reais disputando o
-mesmo produto), rode `scripts/stock-concurrency.sh`: ele usa o banco descartável
-`estoquepro_concurrency` (não toca em `estoquepro`/`estoquepro_test`), executa 5
-iterações e espera 1 sucesso + 1 `SALDO_INSUFICIENTE` + saldo final 3. Logs em
-`/tmp/opencode/stock-concurrency-*.log`. Opções: `ITERATIONS=10`, `KEEP_DB=1`.
+```bash
+scripts/stock-concurrency.sh   # 5 iterações; espera 1 sucesso + 1 SALDO_INSUFICIENTE
+```
+
+O harness usa o banco descartável `estoquepro_concurrency` e não toca em
+`estoquepro`/`estoquepro_test`. Opções: `ITERATIONS=10`, `KEEP_DB=1`.
 
 ## Reconciliação de estoque
 
 `products.stock_balance` é um cache do saldo real. O comando compara esse cache
-com a soma das movimentações (`entrada` soma, `saida` subtrai) e lista as
-divergências:
+com a soma das movimentações (`entrada` soma, `saida` subtrai):
 
 ```bash
 cd api
@@ -105,65 +165,58 @@ php artisan stock:reconcile        # audita; exit 1 se houver divergência
 php artisan stock:reconcile --fix  # corrige o cache; exit 0
 ```
 
-- Sem divergências: imprime `Nenhuma divergência encontrada.` e sai com `0`.
-- Com divergência e sem `--fix`: imprime a tabela (cache, esperado, diferença) e
-  sai com `1`.
-- Com `--fix`: recalcula `stock_balance` a partir das movimentações, dentro de
-  transação, e sai com `0`.
+O `--fix` corrige **apenas o cache**, em transação com lock; não cria, apaga nem
+altera movimentações. Se a divergência vier de movimentação faltante/duplicada,
+ajuste o histórico antes: o comando não inventa movimentos.
 
-O `--fix` corrige **apenas o cache** (`products.stock_balance`); não cria, apaga
-nem altera movimentações. Use quando o saldo exibido divergir do histórico — por
-exemplo após intervenção manual no banco ou falha durante uma movimentação. Se a
-divergência vier de movimentação faltante/duplicada, ajuste o histórico antes: o
-comando não inventa movimentos.
-
-## Dashboard
-
-`GET /api/dashboard` (autenticado, admin ou operador) devolve os indicadores do
-estoque:
-
-- `totals.active_products`: total de produtos ativos;
-- `totals.stock_value_cents`: soma de `stock_balance * cost_price_cents` dos ativos;
-- `totals.below_min_count`: ativos com `stock_balance <= min_stock` — alerta
-  calculado na query, sem flag persistida (inclui mínimo 0 com saldo 0);
-- `totals.movements_today`: entradas/saídas (quantidade e contagem) do dia no fuso
-  `APP_TIMEZONE`;
-- `below_min`: produtos ativos em alerta, ordenados pelo maior déficit
-  (`min_stock - stock_balance`) e depois por nome;
-- `recent_movements`: últimas 10 movimentações (`created_at` desc, `id` desc) com
-  produto e usuário.
-
-Produtos inativos ficam fora dos KPIs de ativos e da lista de alertas.
-
-## Relatórios e CSV
+## Relatórios e CSV seguro
 
 Quatro endpoints autenticados (admin e operador):
 
 - `GET /api/reports/stock-position` — posição atual; filtros `q`, `category_id`,
-  `include_inactive`;
-- `GET /api/reports/movements` — movimentações; obrigatórios `from`/`to`
-  (`YYYY-MM-DD`), filtros `product_id`, `type` (`entrada`/`saida`) e `user_id`;
-- `GET /api/reports/below-min` — ativos com saldo menor ou igual ao mínimo;
+  `include_inactive`.
+- `GET /api/reports/movements` — movimentações; `from`/`to` obrigatórios
+  (`YYYY-MM-DD`), filtros `product_id`, `type` e `user_id`.
+- `GET /api/reports/below-min` — ativos com saldo menor ou igual ao mínimo.
 - `GET /api/reports/top-exits` — mais saídas líquidas do mês; `month` (`YYYY-MM`,
-  padrão mês atual) e `limit` (1–50, padrão 10).
+  padrão atual) e `limit` (1–50, padrão 10).
 
-Os três primeiros são paginados em 20 itens no JSON. Adicione `format=csv` para
-baixar o relatório **completo, sem paginação**, como CSV: UTF-8 com BOM
-(`EF BB BF`), separador `;`, CRLF, cabeçalho em pt-BR, datas `DD/MM/AAAA HH:MM` no
-fuso da aplicação e dinheiro no formato `12,34`. O nome do arquivo vem em
-`Content-Disposition` (ex.: `posicao-estoque-2026-12-09.csv`).
+Os três primeiros são paginados em 20 no JSON. `format=csv` baixa o relatório
+**completo, sem paginação**, com os mesmos filtros: UTF-8 com BOM (`EF BB BF`),
+separador `;`, CRLF, cabeçalho pt-BR, datas `DD/MM/AAAA HH:MM` no fuso da
+aplicação e dinheiro `12,34`. O nome do arquivo vem em `Content-Disposition`
+(ex.: `posicao-estoque-2026-12-09.csv`).
 
-Células de texto iniciadas por `=`, `+`, `-` ou `@` recebem um apóstrofo (`'`)
-para evitar injeção de fórmula em planilhas; números negativos (ex.: `-2`)
-permanecem numéricos. Campos com `;`, aspas ou quebra de linha são escapados
-conforme RFC 4180.
+Células de texto iniciadas por `=`, `+`, `-` ou `@` recebem apóstrofo (`'`) para
+evitar injeção de fórmula em planilhas; números negativos (ex.: `-2`) permanecem
+numéricos. Campos com `;`, aspas ou quebra de linha seguem RFC 4180.
 
-## Status
+## Arquitetura e decisões
 
-**M7 — frontend funcional (freeze)**: todas as telas do MVP implementadas —
-login, dashboard, catálogo, movimentações, relatórios com CSV e gestão de
-usuários (admin). O passe de design visual final e o README com prints/GIF
-ficam para a etapa seguinte (M8).
+- **Monorepo:** `api/` (Laravel) e `web/` (React); a API é a fronteira de contrato.
+- **Saldo:** `SUM(movimentações)` é a fonte da verdade; `products.stock_balance` é
+  cache atualizado na mesma transação com `lockForUpdate`. `stock:reconcile`
+  audita e corrige o cache.
+- **Imutabilidade:** movimentações não têm update/delete; correção só por estorno
+  integral referenciando a original (`reversal_of_id` único). O model bloqueia
+  `updating`/`deleting`.
+- **Dinheiro em centavos:** inteiros no banco/API; conversão para R$ só na borda.
+- **Timezone:** `APP_TIMEZONE=America/Fortaleza` para exibição/período;
+  `DB_TIMEZONE=-03:00` na conexão para que `TIMESTAMP` armazene UTC internamente.
+- **CSV:** BOM, `;`, CRLF, escaping RFC 4180 e sanitização de fórmula apenas em
+  texto.
+- **Testes:** suíte em MySQL real, com smoke de `CHECK`, concorrência e
+  reconciliação.
+
+## Limitações e próximos passos
+
+- **Deploy público adiado** por decisão de 2026-12-09; por ora, execução local.
+- Sem e-mail/WhatsApp/notificações externas; sem leitor de código de barras.
+- Um único almoxarifado/loja; sem transferência entre depósitos.
+- Sem estorno parcial, histórico completo de preços ou exclusão/inativação de
+  usuário.
+- Próximos passos possíveis: deploy (API + SPA + MySQL gerenciado), CI, múltiplos
+  depósitos e notificações.
 
 ## Especificação
 
@@ -175,6 +228,9 @@ A fonte de verdade do escopo está em [`.specs/`](.specs/):
 - [`.specs/features/mvp/design.md`](.specs/features/mvp/design.md)
 - [`.specs/features/mvp/tasks.md`](.specs/features/mvp/tasks.md)
 
-## Deploy
+## Status
 
-Adiado por decisão de 2026-12-09: por ora, execução local documentada aqui.
+**M8 — concluído (2026-12-09).** MVP funcional com autenticação/papéis, catálogo,
+movimentações auditáveis, alertas/dashboard, quatro relatórios com CSV seguro,
+gestão de usuários, design system responsivo e documentação com screenshots.
+Deploy público segue como pendência explícita.
