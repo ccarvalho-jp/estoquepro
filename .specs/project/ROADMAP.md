@@ -9,7 +9,7 @@ Estratégia: fatias verticais por regra de negócio, teste antes do próximo gat
 |---|---|---|---|---|
 | M0 | Spec | `.specs/` completo, repo público, README inicial | Aprovação do Maestro | **concluído (aprovado em 2026-12-09)** |
 | M1 | Scaffold | API + web + MySQL rodando local; README real | `docker compose up`, `php artisan test`, `npm run build` | **concluído em 2026-12-09** |
-| M2 | Auth & papéis | Login/logout/me por token, middleware de papel, CRUD de usuários | testes 401/403 | pendente |
+| M2 | Auth & papéis | Login/logout/me por token, middleware de papel, CRUD de usuários | testes 401/403 | **concluído em 2026-12-09** |
 | M3 | Catálogo | Categorias, fornecedores, produtos, SKU, preços, margem, exclusão/inativação, busca 20 | RN2.1, RN2.6, RN2.7, RN2.8, RN2.10 verdes | pendente |
 | M4 | Estoque | Entrada, saída com lock, estorno, imutabilidade, reconciliação | RN2.2, RN2.3, RN2.4 verdes + teste de concorrência | pendente |
 | M5 | Alertas & dashboard | Lista de mínimo + KPIs | RN2.5 verde | pendente |
@@ -37,7 +37,13 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - **M1 (2026-12-09):** `db` healthy na porta 3308; `GET /api/health` → `{"status":"ok","db":"ok"}`;
   `migrate:fresh --seed` → 12 produtos / 19 movimentos / 0 divergências de saldo;
   `php artisan test` verde; `npm run build` verde; README executável do zero.
-  Próximo: M2 (auth e papéis).
+- **M1.1 (2026-12-09):** banco `estoquepro_test` criado pelo init do compose; suíte migrada de
+  SQLite para MySQL real; smoke de `SELECT VERSION()`/CHECK e health test; README com
+  `down -v` documentado.
+- **M2 (2026-12-09):** suíte 28 testes / 105 assertions em MySQL; login admin/operador 200;
+  sem token 401; operador em `/users` 403; admin 200 (20/página); logout revoga token;
+  `npm run build` + lint verdes; E2E de auth 20/20 no Chrome headless.
+  Próximo: M3 (catálogo).
 
 ## Fora do roadmap (deferred)
 

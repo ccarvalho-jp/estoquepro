@@ -24,6 +24,7 @@ Fase: spec do MVP (nenhuma feature implementada)
 | 2026-12-09 | Gate: operador **não** cria/edita produto; só lê catálogo e movimenta | Resposta B01 do Maestro | Menos autonomia ao operador | M3 |
 | 2026-12-09 | Gate: estorno em produto inativo permitido (com motivo e validação de saldo) | Resposta B02 do Maestro | Histórico corrigível sem reabrir operação | M4 |
 | 2026-12-09 | Gate: categoria/fornecedor em uso não exclui; usuário sem exclusão/inativação | Respostas B03/B04 | Mais restritivo, preserva histórico | M3 |
+| 2026-12-09 | Suíte roda em MySQL real (`estoquepro_test`), não SQLite | Exercita CHECK, `lockForUpdate` e colação | Exige container/volume recriável | — |
 
 ## Bloqueios ativos
 
@@ -38,6 +39,8 @@ Fase: spec do MVP (nenhuma feature implementada)
 
 - 2026-12-09 — O PDF original está desatualizado em RN1.2/RN1.3; sempre usar `docs/regras-de-negocio.md`.
 - 2026-12-09 — Não começar feature antes do gate de spec do Maestro.
+- 2026-12-09 — API pura: `redirectGuestsTo(null)` + envelope JSON; sem isso, requisição sem
+  `Accept` retornava 500 em vez de 401.
 
 ## Deferred ideas
 
@@ -57,6 +60,6 @@ Fase: spec do MVP (nenhuma feature implementada)
 ## Sessão atual
 
 **Última atividade:** 2026-12-09
-**Feature em progresso:** nenhuma — M1 concluído, aguardando gate do Maestro
-**Próxima ação:** após ok, iniciar M2 (auth, papéis, usuários) — T07–T10.
+**Feature em progresso:** nenhuma — M2 concluído, aguardando gate do Maestro
+**Próxima ação:** após ok, iniciar M3 (catálogo) — T11–T17.
 **Contexto a carregar:** `PROJECT.md`, `ROADMAP.md`, `features/mvp/spec.md`, `features/mvp/tasks.md`.
