@@ -20,14 +20,19 @@ Fase: spec do MVP (nenhuma feature implementada)
 | 2026-12-09 | CSV: `;`, UTF-8 com BOM, CRLF, dinheiro com vírgula | Abre corretamente no Excel pt-BR | Não é CSV "puro" com vírgula | M6 |
 | 2026-12-09 | Timezone `America/Fortaleza` configurável; timestamps em UTC, conversão nas bordas | Filtros de relatório e exibição coerentes | Cuidado extra em queries de período | M1 |
 | 2026-12-09 | Deploy adiado; local + README | Decisão do usuário | Sem link público por enquanto | pós-M8 |
+| 2026-12-09 | `DB_PORT=3308` no compose/.env examples locais | MySQL do host ocupa a 3306 | Porta não padrão no ambiente local | se a 3306 liberar |
+| 2026-12-09 | Gate: operador **não** cria/edita produto; só lê catálogo e movimenta | Resposta B01 do Maestro | Menos autonomia ao operador | M3 |
+| 2026-12-09 | Gate: estorno em produto inativo permitido (com motivo e validação de saldo) | Resposta B02 do Maestro | Histórico corrigível sem reabrir operação | M4 |
+| 2026-12-09 | Gate: categoria/fornecedor em uso não exclui; usuário sem exclusão/inativação | Respostas B03/B04 | Mais restritivo, preserva histórico | M3 |
 
 ## Bloqueios ativos
 
 | ID | Bloqueio | Impacto | Responsável | Status |
 |---|---|---|---|---|
-| B01 | Confirmar se operador pode criar/editar produto (exceto preço) — spec assume que não | Se sim, ajustar políticas e UI | Maestro/João | Aberto |
-| B02 | Confirmar estorno em produto inativo (spec assume permitido) | Se não, bloquear e documentar | Maestro/João | Aberto |
+| B01 | Operador pode criar/editar produto? | — | Maestro/João | Resolvido: não (gate 2026-12-09) |
+| B02 | Estorno em produto inativo? | — | Maestro/João | Resolvido: permitido (gate 2026-12-09) |
 | B03 | Deploy público adiado | README sem link de deploy | João | Resolvido (adiado) |
+| B04 | Exclusão/inativação de usuário | — | Maestro/João | Resolvido: fora do MVP (gate 2026-12-09) |
 
 ## Lições aprendidas
 
@@ -52,6 +57,6 @@ Fase: spec do MVP (nenhuma feature implementada)
 ## Sessão atual
 
 **Última atividade:** 2026-12-09
-**Feature em progresso:** MVP — fase de spec
-**Próxima ação:** Maestro revisar `.specs/`; após ok, iniciar M1 (scaffold) com `api/`, `web/`, MySQL e README real.
+**Feature em progresso:** nenhuma — M1 concluído, aguardando gate do Maestro
+**Próxima ação:** após ok, iniciar M2 (auth, papéis, usuários) — T07–T10.
 **Contexto a carregar:** `PROJECT.md`, `ROADMAP.md`, `features/mvp/spec.md`, `features/mvp/tasks.md`.

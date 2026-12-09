@@ -7,8 +7,8 @@ Estratégia: fatias verticais por regra de negócio, teste antes do próximo gat
 
 | # | Milestone | Entrega | Gate de saída | Estado |
 |---|---|---|---|---|
-| M0 | Spec | `.specs/` completo, repo público, README inicial | Aprovação do Maestro | **concluído (aguardando gate)** |
-| M1 | Scaffold | API + web + MySQL rodando local; README real | `docker compose up`, `php artisan test`, `npm run build` | pendente |
+| M0 | Spec | `.specs/` completo, repo público, README inicial | Aprovação do Maestro | **concluído (aprovado em 2026-12-09)** |
+| M1 | Scaffold | API + web + MySQL rodando local; README real | `docker compose up`, `php artisan test`, `npm run build` | **concluído em 2026-12-09** |
 | M2 | Auth & papéis | Login/logout/me por token, middleware de papel, CRUD de usuários | testes 401/403 | pendente |
 | M3 | Catálogo | Categorias, fornecedores, produtos, SKU, preços, margem, exclusão/inativação, busca 20 | RN2.1, RN2.6, RN2.7, RN2.8, RN2.10 verdes | pendente |
 | M4 | Estoque | Entrada, saída com lock, estorno, imutabilidade, reconciliação | RN2.2, RN2.3, RN2.4 verdes + teste de concorrência | pendente |
@@ -31,6 +31,13 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - M6 depende de M4/M5.
 - M7 consome API dos milestones anteriores; pode começar telas de auth após M2.
 - M8 só depois de M7.
+
+## Registro de gates
+
+- **M1 (2026-12-09):** `db` healthy na porta 3308; `GET /api/health` → `{"status":"ok","db":"ok"}`;
+  `migrate:fresh --seed` → 12 produtos / 19 movimentos / 0 divergências de saldo;
+  `php artisan test` verde; `npm run build` verde; README executável do zero.
+  Próximo: M2 (auth e papéis).
 
 ## Fora do roadmap (deferred)
 
