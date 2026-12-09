@@ -33,7 +33,7 @@ export function AppLayout() {
     return () => document.removeEventListener('keydown', onKey)
   }, [menuOpen])
   return <>
-    <header className="topbar">
+    <header className={`topbar${menuOpen ? ' menu-open' : ''}`}>
       <strong className="brand">EstoquePro</strong>
       <button ref={triggerRef} className="menu-trigger" aria-label="Abrir navegação" aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}><span></span><span></span><span></span></button>
       <div className={`nav-backdrop ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen(false)} />
