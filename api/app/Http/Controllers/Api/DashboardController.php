@@ -69,7 +69,7 @@ class DashboardController extends Controller
     }
 
     /**
-     * Movimentos do dia corrente no fuso da aplicação (armazenados em UTC).
+     * Movimentos do dia corrente no fuso da aplicação.
      *
      * @return array<string, int>
      */

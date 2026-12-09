@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\MovementController;
 use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\SupplierController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
@@ -19,6 +20,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
 
     Route::get('/dashboard', DashboardController::class);
+
+    Route::get('/reports/stock-position', [ReportController::class, 'stockPosition']);
+    Route::get('/reports/movements', [ReportController::class, 'movements']);
+    Route::get('/reports/below-min', [ReportController::class, 'belowMinimum']);
+    Route::get('/reports/top-exits', [ReportController::class, 'topExits']);
 
     // Leitura liberada para admin e operador.
     Route::get('/categories', [CategoryController::class, 'index']);
