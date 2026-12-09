@@ -87,6 +87,36 @@ cd web && npm run build
 Se o banco `estoquepro_test` não existir (volume criado antes do M1.1), recrie o
 volume com `docker compose down -v && docker compose up -d db`.
 
+Para validar a concorrência de movimentações (duas conexões reais disputando o
+mesmo produto), rode `scripts/stock-concurrency.sh`: ele usa o banco descartável
+`estoquepro_concurrency` (não toca em `estoquepro`/`estoquepro_test`), executa 5
+iterações e espera 1 sucesso + 1 `SALDO_INSUFICIENTE` + saldo final 3. Logs em
+`/tmp/opencode/stock-concurrency-*.log`. Opções: `ITERATIONS=10`, `KEEP_DB=1`.
+
+## Reconciliação de estoque
+
+`products.stock_balance` é um cache do saldo real. O comando compara esse cache
+com a soma das movimentações (`entrada` soma, `saida` subtrai) e lista as
+divergências:
+
+```bash
+cd api
+php artisan stock:reconcile        # audita; exit 1 se houver divergência
+php artisan stock:reconcile --fix  # corrige o cache; exit 0
+```
+
+- Sem divergências: imprime `Nenhuma divergência encontrada.` e sai com `0`.
+- Com divergência e sem `--fix`: imprime a tabela (cache, esperado, diferença) e
+  sai com `1`.
+- Com `--fix`: recalcula `stock_balance` a partir das movimentações, dentro de
+  transação, e sai com `0`.
+
+O `--fix` corrige **apenas o cache** (`products.stock_balance`); não cria, apaga
+nem altera movimentações. Use quando o saldo exibido divergir do histórico — por
+exemplo após intervenção manual no banco ou falha durante uma movimentação. Se a
+divergência vier de movimentação faltante/duplicada, ajuste o histórico antes: o
+comando não inventa movimentos.
+
 ## Status
 
 **M3 — catálogo**: autenticação com papéis, CRUD de usuários, categorias,
