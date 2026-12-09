@@ -1,7 +1,7 @@
 # STATE — EstoquePro
 
 Atualizado em: 2026-12-09
-Fase: spec do MVP (nenhuma feature implementada)
+Fase: MVP concluído (M8), deploy público pendente
 
 ## Decisões técnicas
 
@@ -28,6 +28,8 @@ Fase: spec do MVP (nenhuma feature implementada)
 | 2026-12-09 | Conexão MySQL com `DB_TIMEZONE=-03:00` (fuso da app) | `TIMESTAMP` armazena UTC e filtros de período usam hora local | Se `APP_TIMEZONE` mudar, ajustar `DB_TIMEZONE` | M6 |
 | 2026-12-09 | Alerta de mínimo calculado na query (ativo e saldo<=mínimo), sem flag | Nunca diverge do saldo | Custo de agregação por request | — |
 | 2026-12-09 | CSV: BOM/`;`/CRLF e sanitização de fórmula só em texto | Evita formula injection sem quebrar delta negativo | Prefixo `'` altera texto exportado | — |
+| 2026-12-09 | Design system responsivo próprio (tokens/componentes, drawer mobile) | Consistência visual e acessibilidade AA | Manutenção local do sistema de design | — |
+| 2026-12-09 | Screenshots finais em `docs/screenshots/` (14 PNGs) | Prova visual e portfólio | Peso no repositório | — |
 
 ## Bloqueios ativos
 
@@ -67,6 +69,7 @@ Fase: spec do MVP (nenhuma feature implementada)
 ## Sessão atual
 
 **Última atividade:** 2026-12-09
-**Feature em progresso:** nenhuma — frontend funcional congelado (T38), aguardando design pass
-**Próxima ação:** design visual final; depois M8 (README com prints, auditoria e fechamento). Não iniciar M8 antes do visual.
+**Feature em progresso:** nenhuma — MVP concluído (M8)
+**Próxima ação:** deploy público (pendência explícita) ou próximo projeto da fila (SciWrite) conforme o Maestro.
+**Contexto a carregar:** `PROJECT.md`, `ROADMAP.md`, `STATE.md`, `README.md` e `docs/screenshots/`.
 **Contexto a carregar:** `PROJECT.md`, `ROADMAP.md`, `features/mvp/spec.md`, `features/mvp/tasks.md`.

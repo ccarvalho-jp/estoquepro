@@ -1,7 +1,7 @@
 # PROJECT — EstoquePro
 
 Atualizado em: 2026-12-09
-Status: especificação (nenhuma feature implementada)
+Status: MVP concluído (M8); deploy público pendente
 
 ## O que é
 
@@ -79,9 +79,9 @@ Docker Compose. Sem dependência de serviço externo pago.
 
 ## Critério de sucesso do projeto (Definition of Done)
 
-- [ ] RN2.1–RN2.10 implementadas e cobertas por testes verdes.
-- [ ] Suíte completa passando (`php artisan test`, `npm run build`).
-- [ ] Seeders de demonstração funcionando, separados do código.
-- [ ] README com problema, stack, como rodar, decisões e print/GIF.
-- [ ] Histórico de commits convencionais, pequeno e legível.
-- [ ] Deploy explicitamente pendente (fora do escopo imediato).
+- [x] RN2.1–RN2.10 implementadas e cobertas por testes verdes.
+- [x] Suíte completa passando (`php artisan test`, `npm run build` e lint).
+- [x] Seeders de demonstração funcionando, separados do código.
+- [x] README com problema, stack, como rodar, decisões e screenshots.
+- [x] Histórico de commits convencionais, pequeno e legível.
+- [x] Deploy explicitamente pendente (fora do escopo imediato).

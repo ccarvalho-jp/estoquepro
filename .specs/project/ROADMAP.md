@@ -14,8 +14,8 @@ Estratégia: fatias verticais por regra de negócio, teste antes do próximo gat
 | M4 | Estoque | Entrada, saída com lock, estorno, imutabilidade, reconciliação | RN2.2, RN2.3, RN2.4 verdes + teste de concorrência | **concluído em 2026-12-09** |
 | M5 | Alertas & dashboard | Lista de mínimo + KPIs | RN2.5 verde | **concluído em 2026-12-09** |
 | M6 | Relatórios & CSV | 4 relatórios + exportação | RN2.9 + CSV verdes | **concluído em 2026-12-09** |
-| M7 | Frontend completo | Telas de auth, catálogo, movimentações, dashboard, relatórios, usuários | fluxo ponta a ponta manual | **funcional (freeze); design pendente** |
-| M8 | Fechamento | Seeders demo, README com print/GIF, revisão final | suíte + revisão do Maestro | pendente |
+| M7 | Frontend completo | Telas de auth, catálogo, movimentações, dashboard, relatórios, usuários | fluxo ponta a ponta manual | **concluído em 2026-12-09 (design final)** |
+| M8 | Fechamento | Seeders demo, README com print/GIF, revisão final | suíte + revisão do Maestro | **concluído em 2026-12-09** |
 
 ## Dependências entre milestones
 
@@ -62,7 +62,17 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
   `Content-Disposition`; build/lint verdes.
 - **M7 funcional / frontend freeze (2026-12-09):** UsersPage admin (T38, sem
   exclusão), build/lint verdes, E2E de usuários 17/17; todas as telas do MVP
-  existem. Design visual final pendente; M8 não iniciado.
+  existem.
+- **M7 design final (2026-12-09):** design system (tokens, componentes, shell/nav
+  responsivo com drawer), revisão de hierarquia e labels; breakpoints
+  1440/1024/768/390; acessibilidade AA; 14 screenshots em `docs/screenshots/`;
+  build/lint e 121 testes verdes. Aprovado.
+- **M8 (2026-12-09):** screenshots commitadas em commit próprio; README final
+  (problema, público, features, como rodar, testes, arquitetura, limitações e
+  screenshots); `migrate:fresh --seed`; 121 testes/641 assertions; `stock:reconcile`
+  sem divergência; build/lint verdes; 14/14 imagens referenciadas e existentes;
+  git limpo/sincronizado; sem segredos versionados. Deploy público fica como
+  pendência explícita.
 
 ## Fora do roadmap (deferred)
 
