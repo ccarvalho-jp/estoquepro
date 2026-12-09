@@ -117,12 +117,29 @@ exemplo após intervenção manual no banco ou falha durante uma movimentação.
 divergência vier de movimentação faltante/duplicada, ajuste o histórico antes: o
 comando não inventa movimentos.
 
+## Dashboard
+
+`GET /api/dashboard` (autenticado, admin ou operador) devolve os indicadores do
+estoque:
+
+- `totals.active_products`: total de produtos ativos;
+- `totals.stock_value_cents`: soma de `stock_balance * cost_price_cents` dos ativos;
+- `totals.below_min_count`: ativos com `stock_balance <= min_stock` — alerta
+  calculado na query, sem flag persistida (inclui mínimo 0 com saldo 0);
+- `totals.movements_today`: entradas/saídas (quantidade e contagem) do dia no fuso
+  `APP_TIMEZONE`;
+- `below_min`: produtos ativos em alerta, ordenados pelo maior déficit
+  (`min_stock - stock_balance`) e depois por nome;
+- `recent_movements`: últimas 10 movimentações (`created_at` desc, `id` desc) com
+  produto e usuário.
+
+Produtos inativos ficam fora dos KPIs de ativos e da lista de alertas.
+
 ## Status
 
-**M4 — movimentações**: catálogo completo (SKU, margem, inativação, busca 20) +
-entradas/saídas com validação de saldo e lock, histórico imutável, estorno por
-movimentação inversa, comando `stock:reconcile` e telas de movimentações.
-Dashboard e relatórios ainda não estão implementados.
+**M5 — dashboard**: catálogo completo, movimentações com lock/estorno/reconciliação
+e dashboard com KPIs, alertas de estoque mínimo e últimos movimentos. Relatórios e
+exportação CSV ainda não estão implementados.
 
 ## Especificação
 
