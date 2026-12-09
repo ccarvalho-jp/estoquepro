@@ -10,4 +10,13 @@ class Product extends Model
     public function category() { return $this->belongsTo(Category::class); }
     public function supplier() { return $this->belongsTo(Supplier::class); }
     public function movements() { return $this->hasMany(StockMovement::class); }
+
+    /**
+     * Produtos ativos em alerta: saldo menor ou igual ao estoque mínimo (RN2.5).
+     */
+    public function scopeBelowMinimum($query)
+    {
+        return $query->where('is_active', true)
+            ->whereColumn('stock_balance', '<=', 'min_stock');
+    }
 }
