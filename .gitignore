@@ -1,0 +1,31 @@
+# Dependências
+vendor/
+node_modules/
+
+# Ambiente / segredos
+.env
+.env.*
+!.env.example
+
+# Build e artefatos
+build/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Laravel runtime
+**/storage/logs/*
+**/storage/framework/cache/*
+**/storage/framework/sessions/*
+**/storage/framework/views/*
+**/bootstrap/cache/*
+*.log
+.phpunit.result.cache
+.php-cs-fixer.cache
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
