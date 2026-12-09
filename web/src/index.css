@@ -19,6 +19,13 @@ nav { display: flex; gap: 1.25rem; flex: 1; flex-wrap: wrap; }
 .content { max-width: 1200px; margin: 2.5rem auto; padding: 0 2rem; }
 .placeholder { margin: 15vh auto; text-align: center; }
 h1 { font-size: 1.8rem; }
+.login-card { max-width: 360px; margin: 12vh auto; padding: 1.5rem; background: #fff; border: 1px solid #e3e7ed; border-radius: 6px; }
+.login-form { display: flex; flex-direction: column; gap: .65rem; }
+.login-form label { font-weight: 600; }
+.login-form input { width: 100%; padding: .65rem; border: 1px solid #cbd2dc; border-radius: 5px; font: inherit; }
+.login-form button { margin-top: .5rem; padding: .7rem; border: 0; border-radius: 5px; background: #174ea6; color: #fff; font: inherit; cursor: pointer; }
+.login-form button:disabled { opacity: .7; cursor: wait; }
+.login-error { margin: 0; color: #b42318; }
 
 @media (max-width: 700px) {
   .topbar { align-items: flex-start; flex-wrap: wrap; gap: .75rem; padding: 1rem; }

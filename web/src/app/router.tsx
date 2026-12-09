@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { RequireAuth, RequireRole } from './guards'
 import { AppLayout } from '../components/layout/AppLayout'
 import { DashboardPage } from '../pages/DashboardPage'
 import { LoginPage } from '../pages/LoginPage'
@@ -11,12 +12,14 @@ import { UsersPage } from '../pages/UsersPage'
 export function AppRouter() {
   return <BrowserRouter><Routes>
     <Route path="/login" element={<LoginPage />} />
-    <Route path="/" element={<AppLayout />}>
-      <Route index element={<DashboardPage />} />
-      <Route path="products" element={<ProductsPage />} />
-      <Route path="movements" element={<MovementsPage />} />
-      <Route path="reports" element={<ReportsPage />} />
-      <Route path="users" element={<UsersPage />} />
+    <Route element={<RequireAuth />}>
+      <Route path="/" element={<AppLayout />}>
+        <Route index element={<DashboardPage />} />
+        <Route path="products" element={<ProductsPage />} />
+        <Route path="movements" element={<MovementsPage />} />
+        <Route path="reports" element={<ReportsPage />} />
+        <Route path="users" element={<RequireRole role="admin"><UsersPage /></RequireRole>} />
+      </Route>
     </Route>
     <Route path="*" element={<NotFoundPage />} />
   </Routes></BrowserRouter>
