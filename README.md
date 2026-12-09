@@ -89,10 +89,10 @@ volume com `docker compose down -v && docker compose up -d db`.
 
 ## Status
 
-**M2 — autenticação e papéis**: MySQL via Docker, scaffold da API + schema/seeders,
-`/api/health`, login/logout/me com Sanctum, middleware de papel, CRUD de usuários
-(admin) e SPA com login, sessão e guards. Catálogo, movimentações, dashboard e
-relatórios ainda não estão implementados.
+**M3 — catálogo**: autenticação com papéis, CRUD de usuários, categorias,
+fornecedores e produtos (SKU único, preços em centavos, margem com confirmação,
+exclusão segura/inativação), busca por nome/SKU/categoria com 20 fixo e telas de
+catálogo na SPA. Movimentações, dashboard e relatórios ainda não estão implementados.
 
 ## Especificação
 

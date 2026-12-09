@@ -10,7 +10,7 @@ Estratégia: fatias verticais por regra de negócio, teste antes do próximo gat
 | M0 | Spec | `.specs/` completo, repo público, README inicial | Aprovação do Maestro | **concluído (aprovado em 2026-12-09)** |
 | M1 | Scaffold | API + web + MySQL rodando local; README real | `docker compose up`, `php artisan test`, `npm run build` | **concluído em 2026-12-09** |
 | M2 | Auth & papéis | Login/logout/me por token, middleware de papel, CRUD de usuários | testes 401/403 | **concluído em 2026-12-09** |
-| M3 | Catálogo | Categorias, fornecedores, produtos, SKU, preços, margem, exclusão/inativação, busca 20 | RN2.1, RN2.6, RN2.7, RN2.8, RN2.10 verdes | pendente |
+| M3 | Catálogo | Categorias, fornecedores, produtos, SKU, preços, margem, exclusão/inativação, busca 20 | RN2.1, RN2.6, RN2.7, RN2.8, RN2.10 verdes | **concluído em 2026-12-09** |
 | M4 | Estoque | Entrada, saída com lock, estorno, imutabilidade, reconciliação | RN2.2, RN2.3, RN2.4 verdes + teste de concorrência | pendente |
 | M5 | Alertas & dashboard | Lista de mínimo + KPIs | RN2.5 verde | pendente |
 | M6 | Relatórios & CSV | 4 relatórios + exportação | RN2.9 + CSV verdes | pendente |
@@ -43,7 +43,11 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - **M2 (2026-12-09):** suíte 28 testes / 105 assertions em MySQL; login admin/operador 200;
   sem token 401; operador em `/users` 403; admin 200 (20/página); logout revoga token;
   `npm run build` + lint verdes; E2E de auth 20/20 no Chrome headless.
-  Próximo: M3 (catálogo).
+- **M3 (2026-12-09):** 61 testes / 283 assertions em MySQL; CRUD de categorias,
+  fornecedores e produtos; SKU normalizado e único (inclusive inativo), margem com
+  confirmação, exclusão/inativação, busca 20 fixo; smoke de API (SKU dup, margem,
+  em-uso, 403 operador) e E2E de catálogo 23/23; build/lint verdes.
+  Próximo: M4 (estoque).
 
 ## Fora do roadmap (deferred)
 

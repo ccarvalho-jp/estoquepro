@@ -41,6 +41,8 @@ Fase: spec do MVP (nenhuma feature implementada)
 - 2026-12-09 — Não começar feature antes do gate de spec do Maestro.
 - 2026-12-09 — API pura: `redirectGuestsTo(null)` + envelope JSON; sem isso, requisição sem
   `Accept` retornava 500 em vez de 401.
+- 2026-12-09 — Parser BRL: `1.234` é milhar (123400 centavos), não decimal; o teste do
+  navegador não pegava esse caso, por isso o parser ganhou regra explícita.
 
 ## Deferred ideas
 
@@ -60,6 +62,6 @@ Fase: spec do MVP (nenhuma feature implementada)
 ## Sessão atual
 
 **Última atividade:** 2026-12-09
-**Feature em progresso:** nenhuma — M2 concluído, aguardando gate do Maestro
-**Próxima ação:** após ok, iniciar M3 (catálogo) — T11–T17.
+**Feature em progresso:** nenhuma — M3 concluído, aguardando gate do Maestro
+**Próxima ação:** após ok, iniciar M4 (estoque: entrada, saída, estorno, reconciliação) — T18–T23.
 **Contexto a carregar:** `PROJECT.md`, `ROADMAP.md`, `features/mvp/spec.md`, `features/mvp/tasks.md`.
