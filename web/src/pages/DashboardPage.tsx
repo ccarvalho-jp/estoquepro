@@ -32,14 +32,14 @@ export function DashboardPage() {
     <div className="kpi-grid">
       <article className="kpi-card"><div className="kpi-label">Produtos ativos</div><div className="kpi-value" aria-label={`Produtos ativos: ${totals.active_products}`}>{totals.active_products}</div></article>
       <article className="kpi-card"><div className="kpi-label">Valor em estoque</div><div className="kpi-value" aria-label={`Valor em estoque: ${totals.stock_value_cents} centavos`}>{formatCents(totals.stock_value_cents)}</div></article>
-      <article className={`kpi-card${totals.below_min_count > 0 ? ' kpi-warning' : ''}`}><div className="kpi-label">Abaixo do mínimo</div><div className="kpi-value" aria-label={`Abaixo do mínimo: ${totals.below_min_count}`}>{totals.below_min_count}</div></article>
+      <article className={`kpi-card${totals.below_min_count > 0 ? ' kpi-warning' : ''}`}><div className="kpi-label">Estoque baixo</div><div className="kpi-value" aria-label={`Estoque baixo: ${totals.below_min_count}`}>{totals.below_min_count}</div></article>
       <article className="kpi-card"><div className="kpi-label">Movimentos hoje</div><div className="kpi-value" aria-label={`Movimentos hoje: ${today.total_count}`}>{today.total_count}</div><div className="kpi-sub">Entradas: {today.entradas_count} ({today.entradas_qty} un.) · Saídas: {today.saidas_count} ({today.saidas_qty} un.)</div></article>
     </div>
     <section>
-      <div className="section-head"><h2>Abaixo do mínimo</h2><Link to="/products">Ver produtos</Link></div>
+      <div className="section-head"><h2>Estoque baixo</h2><Link to="/products">Ver produtos</Link></div>
        {data.below_min.length === 0 ? <p className="empty-state">Nenhum produto abaixo do mínimo.</p> : <><div className="table-wrap desktop-only"><table><thead><tr><th scope="col">Produto</th><th scope="col">SKU</th><th scope="col">Categoria</th><th scope="col">Saldo</th><th scope="col">Mínimo</th><th scope="col">Déficit</th></tr></thead><tbody>
-        {data.below_min.map(({ product, deficit }) => <tr className="row-warning" key={product.id}><td><Link to="/products">{product.name}</Link></td><td>{product.sku}</td><td>{product.category?.name ?? '—'}</td><td>{product.stock_balance}</td><td>{product.min_stock}</td><td><span className="deficit">{deficit}</span></td></tr>)}
-       </tbody></table></div><div className="dashboard-cards">{data.below_min.map(({product,deficit})=><article className="dashboard-card warning" key={product.id}><strong>{product.name}</strong><span className="muted">{product.sku} · {product.category?.name??'Sem categoria'}</span><span>Saldo <b>{product.stock_balance}</b> / mínimo {product.min_stock}</span><span className="deficit">Faltam {deficit}</span></article>)}</div></>}
+        {data.below_min.map(({ product, deficit }) => <tr className="row-warning" key={product.id}><td><Link to="/products">{product.name}</Link></td><td>{product.sku}</td><td>{product.category?.name ?? '—'}</td><td>{product.stock_balance}</td><td>{product.min_stock}</td><td><span className="deficit">{deficit===0?'No limite':deficit}</span></td></tr>)}
+       </tbody></table></div><div className="dashboard-cards">{data.below_min.map(({product,deficit})=><article className="dashboard-card warning" key={product.id}><strong>{product.name}</strong><span className="muted">{product.sku} · {product.category?.name??'Sem categoria'}</span><span>Saldo <b>{product.stock_balance}</b> / mínimo {product.min_stock}</span><span className="deficit">{deficit===0?'No limite':`Faltam ${deficit}`}</span></article>)}</div></>}
     </section>
     <section>
       <div className="section-head"><h2>Últimos movimentos</h2><Link to="/movements">Ver movimentações</Link></div>
