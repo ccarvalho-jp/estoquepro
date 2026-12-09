@@ -13,7 +13,7 @@ Estratégia: fatias verticais por regra de negócio, teste antes do próximo gat
 | M3 | Catálogo | Categorias, fornecedores, produtos, SKU, preços, margem, exclusão/inativação, busca 20 | RN2.1, RN2.6, RN2.7, RN2.8, RN2.10 verdes | **concluído em 2026-12-09** |
 | M4 | Estoque | Entrada, saída com lock, estorno, imutabilidade, reconciliação | RN2.2, RN2.3, RN2.4 verdes + teste de concorrência | **concluído em 2026-12-09** |
 | M5 | Alertas & dashboard | Lista de mínimo + KPIs | RN2.5 verde | **concluído em 2026-12-09** |
-| M6 | Relatórios & CSV | 4 relatórios + exportação | RN2.9 + CSV verdes | pendente |
+| M6 | Relatórios & CSV | 4 relatórios + exportação | RN2.9 + CSV verdes | **concluído em 2026-12-09** |
 | M7 | Frontend completo | Telas de auth, catálogo, movimentações, dashboard, relatórios, usuários | fluxo ponta a ponta manual | pendente |
 | M8 | Fechamento | Seeders demo, README com print/GIF, revisão final | suíte + revisão do Maestro | pendente |
 
@@ -56,7 +56,10 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
   valor, abaixo do mínimo, hoje no fuso), alertas ativos `<=` mínimo (inclui 0/0,
   inativos fora, déficit desc) e últimos 10 movimentos; query count 7, sem N+1;
   E2E de dashboard 18/18; build/lint verdes; janela de "hoje" corrigida para 00:30.
-  Próximo: M6 (relatórios e CSV).
+- **M6 (2026-12-09):** 121 testes / 641 assertions; 4 relatórios JSON + CSV;
+  CSV 60/60 checks (BOM, `;`, CRLF, escaping, injection em texto, delta negativo
+  intacto); volume 5k/20k com EXPLAIN; E2E de relatórios 28/28; CORS expõe
+  `Content-Disposition`; build/lint verdes. Próximo: M7 (UI/UX final) e M8.
 
 ## Fora do roadmap (deferred)
 

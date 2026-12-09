@@ -27,6 +27,7 @@ Fase: spec do MVP (nenhuma feature implementada)
 | 2026-12-09 | Suíte roda em MySQL real (`estoquepro_test`), não SQLite | Exercita CHECK, `lockForUpdate` e colação | Exige container/volume recriável | — |
 | 2026-12-09 | Conexão MySQL com `DB_TIMEZONE=-03:00` (fuso da app) | `TIMESTAMP` armazena UTC e filtros de período usam hora local | Se `APP_TIMEZONE` mudar, ajustar `DB_TIMEZONE` | M6 |
 | 2026-12-09 | Alerta de mínimo calculado na query (ativo e saldo<=mínimo), sem flag | Nunca diverge do saldo | Custo de agregação por request | — |
+| 2026-12-09 | CSV: BOM/`;`/CRLF e sanitização de fórmula só em texto | Evita formula injection sem quebrar delta negativo | Prefixo `'` altera texto exportado | — |
 
 ## Bloqueios ativos
 
@@ -66,6 +67,6 @@ Fase: spec do MVP (nenhuma feature implementada)
 ## Sessão atual
 
 **Última atividade:** 2026-12-09
-**Feature em progresso:** nenhuma — M5 concluído, aguardando gate do Maestro
-**Próxima ação:** após ok, iniciar M6 (4 relatórios + CSV) — T26–T31.
+**Feature em progresso:** nenhuma — M6 concluído, aguardando gate do Maestro
+**Próxima ação:** após ok, iniciar M7 (UI/UX final) e M8 (fechamento).
 **Contexto a carregar:** `PROJECT.md`, `ROADMAP.md`, `features/mvp/spec.md`, `features/mvp/tasks.md`.

@@ -135,11 +135,35 @@ estoque:
 
 Produtos inativos ficam fora dos KPIs de ativos e da lista de alertas.
 
+## Relatórios e CSV
+
+Quatro endpoints autenticados (admin e operador):
+
+- `GET /api/reports/stock-position` — posição atual; filtros `q`, `category_id`,
+  `include_inactive`;
+- `GET /api/reports/movements` — movimentações; obrigatórios `from`/`to`
+  (`YYYY-MM-DD`), filtros `product_id`, `type` (`entrada`/`saida`) e `user_id`;
+- `GET /api/reports/below-min` — ativos com saldo menor ou igual ao mínimo;
+- `GET /api/reports/top-exits` — mais saídas líquidas do mês; `month` (`YYYY-MM`,
+  padrão mês atual) e `limit` (1–50, padrão 10).
+
+Os três primeiros são paginados em 20 itens no JSON. Adicione `format=csv` para
+baixar o relatório **completo, sem paginação**, como CSV: UTF-8 com BOM
+(`EF BB BF`), separador `;`, CRLF, cabeçalho em pt-BR, datas `DD/MM/AAAA HH:MM` no
+fuso da aplicação e dinheiro no formato `12,34`. O nome do arquivo vem em
+`Content-Disposition` (ex.: `posicao-estoque-2026-12-09.csv`).
+
+Células de texto iniciadas por `=`, `+`, `-` ou `@` recebem um apóstrofo (`'`)
+para evitar injeção de fórmula em planilhas; números negativos (ex.: `-2`)
+permanecem numéricos. Campos com `;`, aspas ou quebra de linha são escapados
+conforme RFC 4180.
+
 ## Status
 
-**M5 — dashboard**: catálogo completo, movimentações com lock/estorno/reconciliação
-e dashboard com KPIs, alertas de estoque mínimo e últimos movimentos. Relatórios e
-exportação CSV ainda não estão implementados.
+**M6 — relatórios e CSV**: catálogo, movimentações, dashboard e os 4 relatórios
+(posição de estoque, movimentações por período, abaixo do mínimo e mais saídas)
+com filtros, paginação de 20 e exportação CSV (BOM, `;`, sanitização de fórmula).
+UI/UX final e fechamento ficam para M7/M8.
 
 ## Especificação
 
