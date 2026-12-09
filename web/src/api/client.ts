@@ -1,17 +1,23 @@
 export interface ApiErrorBody {
   code?: string
   message?: string
+  details?: unknown
+  errors?: Record<string, string[]>
 }
 
 export class ApiError extends Error {
   readonly status: number
   readonly code: string | undefined
+  readonly details: unknown
+  readonly errors: Record<string, string[]> | undefined
 
-  constructor(status: number, code: string | undefined, message: string) {
+  constructor(status: number, code: string | undefined, message: string, details?: unknown, errors?: Record<string, string[]>) {
     super(message)
     this.name = 'ApiError'
     this.status = status
     this.code = code
+    this.details = details
+    this.errors = errors
   }
 }
 
@@ -58,7 +64,7 @@ export class ApiClient {
         this.clearToken()
         this.unauthorizedHandler?.()
       }
-      throw new ApiError(response.status, errorBody.code, errorBody.message ?? response.statusText)
+      throw new ApiError(response.status, errorBody.code, errorBody.message ?? response.statusText, errorBody.details, errorBody.errors)
     }
     return body as T
   }

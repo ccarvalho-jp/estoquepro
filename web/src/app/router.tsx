@@ -6,6 +6,7 @@ import { LoginPage } from '../pages/LoginPage'
 import { MovementsPage } from '../pages/MovementsPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { ProductsPage } from '../pages/ProductsPage'
+import { ProductFormPage } from '../pages/ProductFormPage'
 import { ReportsPage } from '../pages/ReportsPage'
 import { UsersPage } from '../pages/UsersPage'
 
@@ -16,6 +17,8 @@ export function AppRouter() {
       <Route path="/" element={<AppLayout />}>
         <Route index element={<DashboardPage />} />
         <Route path="products" element={<ProductsPage />} />
+        <Route path="products/new" element={<RequireRole role="admin"><ProductFormPage /></RequireRole>} />
+        <Route path="products/:id/edit" element={<RequireRole role="admin"><ProductFormPage /></RequireRole>} />
         <Route path="movements" element={<MovementsPage />} />
         <Route path="reports" element={<ReportsPage />} />
         <Route path="users" element={<RequireRole role="admin"><UsersPage /></RequireRole>} />
