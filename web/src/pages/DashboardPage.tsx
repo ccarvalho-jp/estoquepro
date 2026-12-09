@@ -37,15 +37,15 @@ export function DashboardPage() {
     </div>
     <section>
       <div className="section-head"><h2>Abaixo do mínimo</h2><Link to="/products">Ver produtos</Link></div>
-      {data.below_min.length === 0 ? <p className="muted">Nenhum produto abaixo do mínimo.</p> : <div className="table-wrap"><table><thead><tr><th>Produto</th><th>SKU</th><th>Categoria</th><th>Saldo</th><th>Mínimo</th><th>Déficit</th></tr></thead><tbody>
+       {data.below_min.length === 0 ? <p className="empty-state">Nenhum produto abaixo do mínimo.</p> : <><div className="table-wrap desktop-only"><table><thead><tr><th scope="col">Produto</th><th scope="col">SKU</th><th scope="col">Categoria</th><th scope="col">Saldo</th><th scope="col">Mínimo</th><th scope="col">Déficit</th></tr></thead><tbody>
         {data.below_min.map(({ product, deficit }) => <tr className="row-warning" key={product.id}><td><Link to="/products">{product.name}</Link></td><td>{product.sku}</td><td>{product.category?.name ?? '—'}</td><td>{product.stock_balance}</td><td>{product.min_stock}</td><td><span className="deficit">{deficit}</span></td></tr>)}
-      </tbody></table></div>}
+       </tbody></table></div><div className="dashboard-cards">{data.below_min.map(({product,deficit})=><article className="dashboard-card warning" key={product.id}><strong>{product.name}</strong><span className="muted">{product.sku} · {product.category?.name??'Sem categoria'}</span><span>Saldo <b>{product.stock_balance}</b> / mínimo {product.min_stock}</span><span className="deficit">Faltam {deficit}</span></article>)}</div></>}
     </section>
     <section>
       <div className="section-head"><h2>Últimos movimentos</h2><Link to="/movements">Ver movimentações</Link></div>
-      {data.recent_movements.length === 0 ? <p className="muted">Nenhuma movimentação registrada.</p> : <div className="table-wrap"><table><thead><tr><th>Data/hora</th><th>Produto</th><th>Usuário</th><th>Tipo</th><th>Qtd</th><th>Saldo</th></tr></thead><tbody>
+       {data.recent_movements.length === 0 ? <p className="empty-state">Nenhuma movimentação registrada.</p> : <><div className="table-wrap desktop-only"><table><thead><tr><th scope="col">Data/hora</th><th scope="col">Produto</th><th scope="col">Usuário</th><th scope="col">Tipo</th><th scope="col">Qtd</th><th scope="col">Saldo</th></tr></thead><tbody>
         {data.recent_movements.map(movement => <tr key={movement.id}><td>{dateFormatter.format(new Date(movement.created_at))}</td><td>{movement.product.name} <span className="muted">({movement.product.sku})</span></td><td>{movement.user.name}</td><td><span className={`type-badge ${movement.type}`}>{movement.type === 'entrada' ? 'Entrada' : 'Saída'}</span></td><td>{movement.quantity}</td><td>{movement.balance_after}</td></tr>)}
-      </tbody></table></div>}
+       </tbody></table></div><div className="dashboard-cards">{data.recent_movements.map(m=><article className="dashboard-card" key={m.id}><div className="card-line"><strong>{m.product.name}</strong><span className={`type-badge ${m.type}`}>{m.type==='entrada'?'Entrada':'Saída'} · {m.quantity}</span></div><span className="muted">{m.product.sku} · {m.user.name}</span><span className="muted">{dateFormatter.format(new Date(m.created_at))} · saldo {m.balance_after}</span></article>)}</div></>}
     </section>
   </>
 }
