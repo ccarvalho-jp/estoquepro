@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\HealthController;
+use App\Http\Controllers\Api\MovementController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\SupplierController;
 use App\Http\Controllers\Api\UserController;
@@ -21,6 +22,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/suppliers', [SupplierController::class, 'index']);
     Route::get('/products', [ProductController::class, 'index']);
     Route::get('/products/{product}', [ProductController::class, 'show']);
+    Route::get('/products/{product}/movements', [MovementController::class, 'byProduct']);
+
+    // Movimentações: qualquer usuário autenticado registra e consulta.
+    Route::get('/movements', [MovementController::class, 'index']);
+    Route::post('/movements', [MovementController::class, 'store']);
+    Route::post('/movements/{movement}/reversal', [MovementController::class, 'reverse']);
 
     Route::middleware('role:admin')->group(function () {
         Route::get('/users', [UserController::class, 'index']);

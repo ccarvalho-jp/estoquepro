@@ -33,7 +33,7 @@ class DemoSeeder extends Seeder
                     continue;
                 }
                 $balance = 0;
-                $base = now()->utc()->subDays(55 - $i)->startOfDay();
+                $base = now()->subDays(55 - $i)->startOfDay();
                 $initial = max($target, 1);
                 $movement = StockMovement::create(['product_id' => $product->id, 'user_id' => $admin->id, 'type' => 'entrada', 'quantity' => $initial, 'reason' => 'Reposição inicial do estoque', 'balance_after' => $balance += $initial, 'created_at' => $base]);
                 if ($target === 0) {
