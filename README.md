@@ -58,9 +58,8 @@ escopo está em [`.specs/`](.specs/):
 - [`.specs/features/mvp/design.md`](.specs/features/mvp/design.md)
 - [`.specs/features/mvp/tasks.md`](.specs/features/mvp/tasks.md)
 
-Regras de negócio originais (RN2.1–RN2.10) em
-[`docs/regras-de-negocio.md`](../docs/regras-de-negocio.md) do workspace de
-coordenação (fora do repo).
+As regras de negócio RN2.1–RN2.10 estão consolidadas, com critérios de aceite,
+em [`.specs/features/mvp/spec.md`](.specs/features/mvp/spec.md).
 
 ## Deploy
 
