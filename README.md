@@ -160,10 +160,10 @@ conforme RFC 4180.
 
 ## Status
 
-**M6 — relatórios e CSV**: catálogo, movimentações, dashboard e os 4 relatórios
-(posição de estoque, movimentações por período, abaixo do mínimo e mais saídas)
-com filtros, paginação de 20 e exportação CSV (BOM, `;`, sanitização de fórmula).
-UI/UX final e fechamento ficam para M7/M8.
+**M7 — frontend funcional (freeze)**: todas as telas do MVP implementadas —
+login, dashboard, catálogo, movimentações, relatórios com CSV e gestão de
+usuários (admin). O passe de design visual final e o README com prints/GIF
+ficam para a etapa seguinte (M8).
 
 ## Especificação
 

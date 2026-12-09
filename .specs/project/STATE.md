@@ -67,6 +67,6 @@ Fase: spec do MVP (nenhuma feature implementada)
 ## Sessão atual
 
 **Última atividade:** 2026-12-09
-**Feature em progresso:** nenhuma — M6 concluído, aguardando gate do Maestro
-**Próxima ação:** após ok, iniciar M7 (UI/UX final) e M8 (fechamento).
+**Feature em progresso:** nenhuma — frontend funcional congelado (T38), aguardando design pass
+**Próxima ação:** design visual final; depois M8 (README com prints, auditoria e fechamento). Não iniciar M8 antes do visual.
 **Contexto a carregar:** `PROJECT.md`, `ROADMAP.md`, `features/mvp/spec.md`, `features/mvp/tasks.md`.
