@@ -1,0 +1,57 @@
+# STATE — EstoquePro
+
+Atualizado em: 2026-12-09
+Fase: spec do MVP (nenhuma feature implementada)
+
+## Decisões técnicas
+
+| Data | Decisão | Justificativa | Trade-off | Revisar em |
+|---|---|---|---|---|
+| 2026-12-09 | Monorepo `api/` (Laravel 12 + Sanctum) + `web/` (React + Vite + TS) + MySQL 8 via Compose | Um repo, dois deploys possíveis, stack do portfólio | Acoplamento de versões no mesmo repo | M1 |
+| 2026-12-09 | Dinheiro em centavos (`int`), quantidades `int` | Elimina erro de float em preço/saldo | Conversão na borda (UI/CSV) | M3 |
+| 2026-12-09 | Saldo = `SUM(movimentações)` + cache `stock_balance` transacional com `lockForUpdate` | Consulta rápida sem perder auditabilidade | Duas fontes que podem divergir → comando de reconciliação | M4 |
+| 2026-12-09 | Movimentações imutáveis; correção via estorno inverso referenciando a original | RN2.4 e auditoria | Sem correção parcial no MVP | M4 |
+| 2026-12-09 | Estorno integral (quantidade = original), sem estorno de estorno | Simplicidade e rastreabilidade de 1 nível | Correção parcial exige novo movimento | M4 |
+| 2026-12-09 | Margem abaixo do custo exige `confirm_below_cost` + registro `below_cost_confirmed_by/at` | RN2.6 com rastro de quem confirmou | Só guarda a confirmação vigente, não histórico completo | M3 |
+| 2026-12-09 | Produto com movimentação: só inativação (`is_active=false`); exclusão física só sem movimentações | RN2.7 | Inativos permanecem no banco | M3 |
+| 2026-12-09 | Produto inativo: bloqueia movimento novo, mas permite estorno | Corrigir histórico sem reabrir operação | Regra não explícita na RN2; validar com Maestro | M4 |
+| 2026-12-09 | Operador: leitura de catálogo/relatórios + movimentos; sem criar/editar/excluir produto | Leitura estrita da 2ª frase da RN2.8 | Pode ser restritivo demais; validar com Maestro | M3 |
+| 2026-12-09 | Relatório "mais saídas no mês" usa saídas líquidas (desconta estornos de saída) | Evita inflar demanda com movimento cancelado | Divergente de "bruto"; documentado na spec | M6 |
+| 2026-12-09 | CSV: `;`, UTF-8 com BOM, CRLF, dinheiro com vírgula | Abre corretamente no Excel pt-BR | Não é CSV "puro" com vírgula | M6 |
+| 2026-12-09 | Timezone `America/Fortaleza` configurável; timestamps em UTC, conversão nas bordas | Filtros de relatório e exibição coerentes | Cuidado extra em queries de período | M1 |
+| 2026-12-09 | Deploy adiado; local + README | Decisão do usuário | Sem link público por enquanto | pós-M8 |
+
+## Bloqueios ativos
+
+| ID | Bloqueio | Impacto | Responsável | Status |
+|---|---|---|---|---|
+| B01 | Confirmar se operador pode criar/editar produto (exceto preço) — spec assume que não | Se sim, ajustar políticas e UI | Maestro/João | Aberto |
+| B02 | Confirmar estorno em produto inativo (spec assume permitido) | Se não, bloquear e documentar | Maestro/João | Aberto |
+| B03 | Deploy público adiado | README sem link de deploy | João | Resolvido (adiado) |
+
+## Lições aprendidas
+
+- 2026-12-09 — O PDF original está desatualizado em RN1.2/RN1.3; sempre usar `docs/regras-de-negocio.md`.
+- 2026-12-09 — Não começar feature antes do gate de spec do Maestro.
+
+## Deferred ideas
+
+- Estorno parcial — motivo: complexidade de saldo/auditoria; MVP usa estorno integral.
+- Histórico completo de preços — motivo: RN2.6 pede só confirmação vigente; v2.
+- Multi-almoxarifado — motivo: fora do MVP.
+- Soft delete de produto — motivo: regra permite exclusão física sem movimentações; inativação cobre o resto.
+- Deploy público — motivo: decisão de adiar.
+
+## Preferências do operador
+
+- Português brasileiro, respostas diretas, sem bajulação.
+- Commits convencionais, pequenos, desde o primeiro dia.
+- Qualidade primeiro, sem prazo; nada de dado de teste fixo no código.
+- README sempre refletindo o estado real (não prometer o que não existe).
+
+## Sessão atual
+
+**Última atividade:** 2026-12-09
+**Feature em progresso:** MVP — fase de spec
+**Próxima ação:** Maestro revisar `.specs/`; após ok, iniciar M1 (scaffold) com `api/`, `web/`, MySQL e README real.
+**Contexto a carregar:** `PROJECT.md`, `ROADMAP.md`, `features/mvp/spec.md`, `features/mvp/tasks.md`.

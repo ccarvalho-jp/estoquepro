@@ -1,0 +1,39 @@
+# ROADMAP — EstoquePro
+
+Atualizado em: 2026-12-09
+Estratégia: fatias verticais por regra de negócio, teste antes do próximo gate.
+
+## Milestones
+
+| # | Milestone | Entrega | Gate de saída | Estado |
+|---|---|---|---|---|
+| M0 | Spec | `.specs/` completo, repo público, README inicial | Aprovação do Maestro | **concluído (aguardando gate)** |
+| M1 | Scaffold | API + web + MySQL rodando local; README real | `docker compose up`, `php artisan test`, `npm run build` | pendente |
+| M2 | Auth & papéis | Login/logout/me por token, middleware de papel, CRUD de usuários | testes 401/403 | pendente |
+| M3 | Catálogo | Categorias, fornecedores, produtos, SKU, preços, margem, exclusão/inativação, busca 20 | RN2.1, RN2.6, RN2.7, RN2.8, RN2.10 verdes | pendente |
+| M4 | Estoque | Entrada, saída com lock, estorno, imutabilidade, reconciliação | RN2.2, RN2.3, RN2.4 verdes + teste de concorrência | pendente |
+| M5 | Alertas & dashboard | Lista de mínimo + KPIs | RN2.5 verde | pendente |
+| M6 | Relatórios & CSV | 4 relatórios + exportação | RN2.9 + CSV verdes | pendente |
+| M7 | Frontend completo | Telas de auth, catálogo, movimentações, dashboard, relatórios, usuários | fluxo ponta a ponta manual | pendente |
+| M8 | Fechamento | Seeders demo, README com print/GIF, revisão final | suíte + revisão do Maestro | pendente |
+
+## Dependências entre milestones
+
+```
+M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
+              └──────────────┘
+        (M3 pode começar após M2; M4 exige M3)
+```
+
+- M2 depende do scaffold (M1).
+- M4 depende do catálogo (M3), pois movimenta produto.
+- M5 depende de M4 (saldo real).
+- M6 depende de M4/M5.
+- M7 consome API dos milestones anteriores; pode começar telas de auth após M2.
+- M8 só depois de M7.
+
+## Fora do roadmap (deferred)
+
+- Deploy público (retomar após M8, decisão do usuário).
+- Multi-almoxarifado, estorno parcial, histórico de preços, notificações externas.
+- App mobile / leitor de código de barras.
