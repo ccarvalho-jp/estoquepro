@@ -1,0 +1,67 @@
+export interface ApiErrorBody {
+  code?: string
+  message?: string
+}
+
+export class ApiError extends Error {
+  readonly status: number
+  readonly code: string | undefined
+
+  constructor(status: number, code: string | undefined, message: string) {
+    super(message)
+    this.name = 'ApiError'
+    this.status = status
+    this.code = code
+  }
+}
+
+export interface ApiRequestOptions extends Omit<RequestInit, 'headers'> {
+  headers?: HeadersInit
+}
+
+const TOKEN_KEY = 'estoque_token'
+
+export class ApiClient {
+  readonly baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000/api'
+  private unauthorizedHandler: (() => void) | null = null
+
+  getToken(): string | null {
+    return localStorage.getItem(TOKEN_KEY)
+  }
+
+  setToken(token: string): void {
+    localStorage.setItem(TOKEN_KEY, token)
+  }
+
+  clearToken(): void {
+    localStorage.removeItem(TOKEN_KEY)
+  }
+
+  setUnauthorizedHandler(handler: (() => void) | null): void {
+    this.unauthorizedHandler = handler
+  }
+
+  async request<T>(path: string, options: ApiRequestOptions = {}): Promise<T> {
+    const headers = new Headers(options.headers)
+    headers.set('Accept', 'application/json')
+    if (options.body !== undefined) headers.set('Content-Type', 'application/json')
+    const token = this.getToken()
+    if (token) headers.set('Authorization', `Bearer ${token}`)
+
+    const response = await fetch(`${this.baseUrl}${path}`, { ...options, headers })
+    if (response.status === 204) return undefined as T
+
+    const body: unknown = await response.json().catch(() => null)
+    if (!response.ok) {
+      const errorBody = typeof body === 'object' && body !== null ? body as ApiErrorBody : {}
+      if (response.status === 401) {
+        this.clearToken()
+        this.unauthorizedHandler?.()
+      }
+      throw new ApiError(response.status, errorBody.code, errorBody.message ?? response.statusText)
+    }
+    return body as T
+  }
+}
+
+export const apiClient = new ApiClient()
