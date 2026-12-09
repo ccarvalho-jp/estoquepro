@@ -51,6 +51,15 @@ th { color: #596579; font-size: .82rem; text-transform: uppercase; }
 .form-card { max-width: 640px; padding: 1.25rem; border: 1px solid #e3e7ed; border-radius: 6px; background: #fff; }
 .money-warning { margin: .75rem 0; padding: .75rem; border: 1px solid #f0cf8b; border-radius: 5px; background: #fffaeb; }
 .checkbox-row { display: flex; align-items: center; gap: .5rem; margin: .5rem 0; }
+.movement-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .5rem 1rem; align-items: end; }
+.movement-form select, .movement-form input, .inline-reversal textarea { padding: .55rem .65rem; border: 1px solid #cbd2dc; border-radius: 5px; font: inherit; }
+.type-badge { display: inline-block; padding: .15rem .5rem; border-radius: 999px; font-size: .78rem; font-weight: 600; }
+.type-badge.entrada { color: #166534; background: #dcfce7; }
+.type-badge.saida { color: #8f1d16; background: #fff0ee; }
+.inline-reversal { display: grid; gap: .5rem; max-width: 600px; padding: .75rem; background: #f5f6f8; }
+.inline-reversal textarea { min-height: 70px; }
+.success { border-color: #a7d7b5; color: #166534; background: #f0fff4; }
+.muted { color: #596579; }
 
 @media (max-width: 700px) {
   .topbar { align-items: flex-start; flex-wrap: wrap; gap: .75rem; padding: 1rem; }

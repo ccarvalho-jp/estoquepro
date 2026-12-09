@@ -11,6 +11,15 @@ export async function listProducts(params: ProductListParams = {}): Promise<Prod
   const suffix = query.toString()
   return apiClient.request(`/products${suffix ? `?${suffix}` : ''}`)
 }
+export async function listAllProducts(includeInactive = false): Promise<Product[]> {
+  const first = await listProducts({ include_inactive: includeInactive, page: 1 })
+  const products = [...first.data]
+  const lastPage = Math.min(first.meta.last_page, 50)
+  for (let page = 2; page <= lastPage; page += 1) {
+    products.push(...(await listProducts({ include_inactive: includeInactive, page })).data)
+  }
+  return products
+}
 export async function getProduct(id: string | number): Promise<Product> { return (await apiClient.request<{ product: Product }>(`/products/${id}`)).product }
 export async function createProduct(payload: ProductPayload): Promise<Product> { return (await apiClient.request<{ product: Product }>('/products', { method: 'POST', body: JSON.stringify(payload) })).product }
 export async function updateProduct(id: string | number, payload: ProductPayload): Promise<Product> { return (await apiClient.request<{ product: Product }>(`/products/${id}`, { method: 'PUT', body: JSON.stringify(payload) })).product }
