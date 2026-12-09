@@ -60,6 +60,16 @@ th { color: #596579; font-size: .82rem; text-transform: uppercase; }
 .inline-reversal textarea { min-height: 70px; }
 .success { border-color: #a7d7b5; color: #166534; background: #f0fff4; }
 .muted { color: #596579; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 1.25rem 0 2rem; }
+.kpi-card { padding: 1rem; border: 1px solid #e3e7ed; border-radius: 6px; background: #fff; }
+.kpi-label { color: #596579; font-size: .9rem; }
+.kpi-value { margin-top: .35rem; color: #174ea6; font-size: 1.5rem; font-weight: 700; }
+.kpi-sub { margin-top: .4rem; color: #596579; font-size: .85rem; }
+.kpi-warning { border-color: #f0cf8b; }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+.section-head h2 { font-size: 1.25rem; }
+.row-warning { background: #fffaeb; }
+.deficit { color: #8a3412; font-weight: 700; }
 
 @media (max-width: 700px) {
   .topbar { align-items: flex-start; flex-wrap: wrap; gap: .75rem; padding: 1rem; }
