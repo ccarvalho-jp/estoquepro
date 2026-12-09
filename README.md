@@ -69,10 +69,23 @@ Abra http://localhost:5173. A API padrão é `http://localhost:8000/api`
 
 ### 4. Testes e build
 
+A suíte da API roda em **MySQL real** (não SQLite), no banco `estoquepro_test`,
+para exercitar `CHECK`, `lockForUpdate` e a colação do banco. O container cria
+`estoquepro_test` no primeiro start via `docker/mysql/init/`.
+
 ```bash
+# primeira vez, ou após alterar docker/mysql/init/ (recria o volume):
+# ATENÇÃO: down -v apaga os dados locais
+docker compose down -v
+docker compose up -d db
+docker compose ps   # healthy
+
 cd api && php artisan test
 cd web && npm run build
 ```
+
+Se o banco `estoquepro_test` não existir (volume criado antes do M1.1), recrie o
+volume com `docker compose down -v && docker compose up -d db`.
 
 ## Status
 
