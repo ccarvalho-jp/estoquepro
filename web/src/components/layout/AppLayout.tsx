@@ -16,7 +16,11 @@ export function AppLayout() {
       <nav aria-label="Navegação principal">
         {visibleLinks.map(([to, label]) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>{label}</NavLink>)}
       </nav>
-      <button className="logout" onClick={() => { void logout().finally(() => navigate('/login', { replace: true })) }}>Sair</button>
+      <div className="session-user" title={user?.email}>
+        <span className="session-avatar" aria-hidden="true">{user?.name?.charAt(0).toUpperCase() ?? 'U'}</span>
+        <span className="session-name">{user?.name}</span>
+        <button className="logout" onClick={() => { void logout().finally(() => navigate('/login', { replace: true })) }}>Sair</button>
+      </div>
     </header>
     <main className="content"><Outlet /></main>
   </>
