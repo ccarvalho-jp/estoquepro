@@ -12,54 +12,83 @@ movimentações e alertas em um painel simples.
 ## Stack
 
 - **API:** Laravel 12 · PHP 8.2 · Laravel Sanctum (tokens)
-- **Web:** React + Vite + TypeScript
+- **Web:** React 19 + Vite + TypeScript
 - **Banco:** MySQL 8
 - **Ambiente local:** Docker Compose (MySQL) + `api/` + `web/`
 
 ## Como rodar (local)
 
-> Placeholders — preenchidos no gate de scaffold, quando `api/` e `web/` existirem.
+Pré-requisitos: Docker + Docker Compose, PHP 8.2 + Composer, Node 20+.
+
+### 1. Banco (MySQL 8)
 
 ```bash
-# 1. Banco
+cp .env.example .env   # opcional: o compose já tem defaults
 docker compose up -d db
+docker compose ps      # aguarde STATUS "healthy"
+```
 
-# 2. API
+> A porta padrão do host é **3308** para não conflitar com um MySQL do sistema na
+> 3306. Se a 3306 estiver livre, ajuste `DB_PORT` no `.env` da raiz **e** em
+> `api/.env`.
+
+### 2. API (Laravel)
+
+```bash
 cd api
 cp .env.example .env
 composer install
 php artisan key:generate
 php artisan migrate --seed
 php artisan serve
+```
 
-# 3. Web
+Verificação:
+
+```bash
+curl http://localhost:8000/api/health
+# {"status":"ok","db":"ok"}
+```
+
+O seed de demonstração roda apenas em `local` com `SEED_DEMO=true` e usa as
+credenciais `DEMO_*` de `api/.env` (padrão do exemplo:
+`admin@estoquepro.local` / `password` e `operador@estoquepro.local` / `password`).
+Para um admin fora do seed: `php artisan user:create-admin`.
+
+### 3. Web (React)
+
+```bash
 cd web
 cp .env.example .env
 npm install
 npm run dev
 ```
 
-Variáveis principais: `APP_TIMEZONE` (padrão `America/Fortaleza`),
-`DB_*`, `SANCTUM_STATEFUL_DOMAINS`/`FRONTEND_URL`.
+Abra http://localhost:5173. A API padrão é `http://localhost:8000/api`
+(`VITE_API_URL`).
 
-## Papéis
+### 4. Testes e build
 
-- **Administrador:** usuários, produtos, categorias, fornecedores, preços.
-- **Operador:** registra entradas/saídas e consulta estoque e relatórios.
+```bash
+cd api && php artisan test
+cd web && npm run build
+```
 
 ## Status
 
-Fase de especificação. Nenhuma feature implementada ainda. A fonte de verdade do
-escopo está em [`.specs/`](.specs/):
+**M1 — scaffold**: MySQL via Docker, API Laravel com `/api/health`, schema inicial
+(migrations), seeders/factories de demonstração e shell React. As features do MVP
+(auth, catálogo, movimentações, dashboard, relatórios) ainda não estão implementadas.
+
+## Especificação
+
+A fonte de verdade do escopo está em [`.specs/`](.specs/):
 
 - [`.specs/project/PROJECT.md`](.specs/project/PROJECT.md)
 - [`.specs/project/ROADMAP.md`](.specs/project/ROADMAP.md)
-- [`.specs/features/mvp/spec.md`](.specs/features/mvp/spec.md)
+- [`.specs/features/mvp/spec.md`](.specs/features/mvp/spec.md) — RN2.1–RN2.10 com critérios de aceite
 - [`.specs/features/mvp/design.md`](.specs/features/mvp/design.md)
 - [`.specs/features/mvp/tasks.md`](.specs/features/mvp/tasks.md)
-
-As regras de negócio RN2.1–RN2.10 estão consolidadas, com critérios de aceite,
-em [`.specs/features/mvp/spec.md`](.specs/features/mvp/spec.md).
 
 ## Deploy
 
