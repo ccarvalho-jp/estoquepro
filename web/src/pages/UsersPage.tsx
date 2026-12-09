@@ -115,9 +115,10 @@ export function UsersPage() {
       </form>}
     </section>}
     {loading ? <p>Carregando usuários...</p> : <>
-      <div className="table-wrap"><table><thead><tr><th scope="col">Nome</th><th scope="col">E-mail</th><th scope="col">Papel</th><th scope="col">Ações</th></tr></thead><tbody>
+      <div className="table-wrap desktop-users"><table><thead><tr><th scope="col">Nome</th><th scope="col">E-mail</th><th scope="col">Papel</th><th scope="col">Ações</th></tr></thead><tbody>
         {rows.length === 0 ? <tr><td colSpan={4}>Nenhum usuário encontrado.</td></tr> : rows.map(user => <tr key={user.id}><td>{user.name}</td><td>{user.email}</td><td><span className={`badge ${user.role === 'admin' ? 'badge-active' : 'badge-inactive'}`}>{user.role === 'admin' ? 'Admin' : 'Operador'}</span></td><td><button className="btn btn-secondary btn-small" onClick={() => void editUser(user.id)}>Editar</button></td></tr>)}
       </tbody></table></div>
+      <div className="user-cards">{rows.length===0?<p className="empty-state">Nenhum usuário encontrado.</p>:rows.map(user=><article className="user-card" key={user.id}><div><strong>{user.name}</strong><span>{user.email}</span></div><span className={`badge ${user.role==='admin'?'badge-active':'badge-inactive'}`}>{user.role==='admin'?'Admin':'Operador'}</span><button className="btn btn-secondary btn-small" onClick={()=>void editUser(user.id)}>Editar</button></article>)}</div>
       <div className="pagination"><button className="btn btn-secondary" aria-label="Anterior" disabled={page <= 1} onClick={() => void loadPage(page - 1)}>Anterior</button><span>Página {page} de {lastPage} — {total} usuários</span><button className="btn btn-secondary" aria-label="Próxima" disabled={page >= lastPage} onClick={() => void loadPage(page + 1)}>Próxima</button></div>
     </>}
   </>
