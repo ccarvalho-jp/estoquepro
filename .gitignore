@@ -23,6 +23,9 @@ coverage/
 .phpunit.result.cache
 .php-cs-fixer.cache
 
+# Deploy
+.vercel/
+
 # SO / editores
 .DS_Store
 Thumbs.db
