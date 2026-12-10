@@ -79,6 +79,10 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .section-head h1 { margin: 0; }
 .section-head h2 { margin: 0; }
 .placeholder { max-width: 1440px; margin: 20vh auto; text-align: center; }
+.not-found { display: grid; justify-items: start; align-content: center; min-height: 70vh; max-width: 560px; margin: 0 auto; }
+.not-found-code { margin: 0 0 8px; color: var(--accent); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.not-found h1 { margin-bottom: 8px; }
+.not-found .muted { margin-bottom: 24px; }
 .menu-trigger, .drawer-close, .nav-backdrop { display: none; }
 .login-card { width: min(100% - 32px, 420px); margin: min(14vh, 120px) auto 0; padding: 32px; border: 1px solid var(--line); border-radius: var(--radius-panel); background: var(--surface); box-shadow: var(--shadow-raised); }
 .login-card::before { content: 'EstoquePro'; display: block; margin-bottom: 32px; color: var(--accent); font: 500 14px Georgia, 'Times New Roman', serif; }
