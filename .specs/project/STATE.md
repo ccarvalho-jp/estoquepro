@@ -1,7 +1,7 @@
 # STATE — EstoquePro
 
-Atualizado em: 2026-12-09
-Fase: MVP concluído (M8), deploy público pendente
+Atualizado em: 2026-12-10
+Fase: pós-M8 — hardening ECC de backend; frontend em refactor visual pelo Maestro
 
 ## Decisões técnicas
 
@@ -30,6 +30,11 @@ Fase: MVP concluído (M8), deploy público pendente
 | 2026-12-09 | CSV: BOM/`;`/CRLF e sanitização de fórmula só em texto | Evita formula injection sem quebrar delta negativo | Prefixo `'` altera texto exportado | — |
 | 2026-12-09 | Design system responsivo próprio (tokens/componentes, drawer mobile) | Consistência visual e acessibilidade AA | Manutenção local do sistema de design | — |
 | 2026-12-09 | Screenshots finais em `docs/screenshots/` (14 PNGs) | Prova visual e portfólio | Peso no repositório | — |
+| 2026-12-10 | Login com rate limit 5/15min por e-mail+IP | Mitiga brute force/credential stuffing | Usuário legítimo pode esperar 15min após 5 falhas | — |
+| 2026-12-10 | Headers defensivos globais (nosniff/frame/referrer; HSTS em HTTPS) | Reduz sniffing/clickjacking | Nenhum no MVP | — |
+| 2026-12-10 | CSV em streaming por chunks de 500 (eager por chunk) | Evita buffer do arquivo inteiro em memória | Offset pagination em bases muito grandes | — |
+| 2026-12-10 | Seeders leem `config('demo.*')` e `DemoSeeder` tem guard `local` | Funciona com `config:cache` e impede demo em produção | Duplicação mínima de config | — |
+| 2026-12-10 | `APP_TIMEZONE` default `America/Fortaleza` | Alinha spec/deploy sem `.env` | Exige `DB_TIMEZONE` coerente | — |
 
 ## Bloqueios ativos
 
@@ -39,6 +44,8 @@ Fase: MVP concluído (M8), deploy público pendente
 | B02 | Estorno em produto inativo? | — | Maestro/João | Resolvido: permitido (gate 2026-12-09) |
 | B03 | Deploy público adiado | README sem link de deploy | João | Resolvido (adiado) |
 | B04 | Exclusão/inativação de usuário | — | Maestro/João | Resolvido: fora do MVP (gate 2026-12-09) |
+| B05 | Expiração de tokens Sanctum (`expiration=null` hoje) | Token vazado vale para sempre | Maestro/João | Aberto — decisão de produto |
+| B06 | Guarda de "último admin" ao editar usuários | Risco de lockout do admin | Maestro/João | Aberto — decisão de produto |
 
 ## Lições aprendidas
 
@@ -50,6 +57,9 @@ Fase: MVP concluído (M8), deploy público pendente
   navegador não pegava esse caso, por isso o parser ganhou regra explícita.
 - 2026-12-09 — Timestamps locais rotulados como UTC causavam janela de 3h nos relatórios;
   teste de movimentação às 00:30 no fuso da app cobre a regressão.
+- 2026-12-10 — Auditoria ECC (security/DB/PHP/TDD): login sem throttle, CSV bufferizado,
+  LIKE com wildcards e seeders via `env()` eram os riscos reais; corrigidos com testes.
+  Pendências de produto: expiração de token e guarda de último admin.
 
 ## Deferred ideas
 
@@ -69,7 +79,7 @@ Fase: MVP concluído (M8), deploy público pendente
 ## Sessão atual
 
 **Última atividade:** 2026-12-09
-**Feature em progresso:** nenhuma — MVP concluído (M8)
-**Próxima ação:** deploy público (pendência explícita) ou próximo projeto da fila (SciWrite) conforme o Maestro.
-**Contexto a carregar:** `PROJECT.md`, `ROADMAP.md`, `STATE.md`, `README.md` e `docs/screenshots/`.
+**Feature em progresso:** nenhuma — hardening de backend concluído; `web/` em refactor visual pelo Maestro
+**Próxima ação:** aguardar o design do front; depois lane de review ECC (`a11y-architect`, `react-reviewer`, `browser-qa`) + E2E final. Não escrever em `web/` até o aviso.
+**Contexto a carregar:** `PROJECT.md`, `ROADMAP.md`, `STATE.md`, `README.md`, `docs/SKILLS.md`.
 **Contexto a carregar:** `PROJECT.md`, `ROADMAP.md`, `features/mvp/spec.md`, `features/mvp/tasks.md`.

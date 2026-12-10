@@ -73,6 +73,14 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
   sem divergência; build/lint verdes; 14/14 imagens referenciadas e existentes;
   git limpo/sincronizado; sem segredos versionados. Deploy público fica como
   pendência explícita.
+- **Pós-M8 — hardening ECC (2026-12-10):** auditorias `security-reviewer`,
+  `database-reviewer`, `php-reviewer` e `tdd-guide` (skills ECC) sem quebrar
+  comportamento. Corrigidos: login sem throttle (agora 5/15min, 429), headers
+  defensivos, CSV em streaming por chunks, wildcards de LIKE literais, FK/204,
+  seeders via `config()` com guard local, default de timezone e log de healthcheck.
+  Suíte: 129 testes / 681 asserções (+8). Pendências de decisão: expiração de token
+  e guarda de último admin. `web/` segue congelado para o backend durante o
+  refactor visual.
 
 ## Fora do roadmap (deferred)
 

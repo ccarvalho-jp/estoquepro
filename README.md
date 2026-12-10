@@ -139,7 +139,7 @@ docker compose down -v
 docker compose up -d db
 docker compose ps   # healthy
 
-cd api && php artisan test   # 121 testes / 641 asserções
+cd api && php artisan test   # 129 testes / 681 asserções
 cd api && php artisan stock:reconcile
 cd web && npm run build
 cd web && npm run lint
@@ -153,6 +153,17 @@ scripts/stock-concurrency.sh   # 5 iterações; espera 1 sucesso + 1 SALDO_INSUF
 
 O harness usa o banco descartável `estoquepro_concurrency` e não toca em
 `estoquepro`/`estoquepro_test`. Opções: `ITERATIONS=10`, `KEEP_DB=1`.
+
+## Segurança
+
+- Login com **rate limit** de 5 tentativas por 15 minutos por e-mail + IP; excedeu,
+  responde `429` com `Retry-After`.
+- Respostas com `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` e
+  `Referrer-Policy: no-referrer`; HSTS em HTTPS.
+- CSV com escaping RFC 4180 e sanitização de fórmula apenas em texto.
+- `composer audit` sem advisories; `.env`/`vendor`/`node_modules` fora do Git.
+- Pendências de decisão de produto: expiração de tokens Sanctum e guarda de
+  "último admin" (não alteradas no hardening).
 
 ## Reconciliação de estoque
 
@@ -189,7 +200,8 @@ aplicação e dinheiro `12,34`. O nome do arquivo vem em `Content-Disposition`
 
 Células de texto iniciadas por `=`, `+`, `-` ou `@` recebem apóstrofo (`'`) para
 evitar injeção de fórmula em planilhas; números negativos (ex.: `-2`) permanecem
-numéricos. Campos com `;`, aspas ou quebra de linha seguem RFC 4180.
+numéricos. Campos com `;`, aspas ou quebra de linha seguem RFC 4180. O CSV é
+emitido em streaming, em chunks de 500 linhas, com eager loading por chunk.
 
 ## Arquitetura e decisões
 
@@ -205,8 +217,10 @@ numéricos. Campos com `;`, aspas ou quebra de linha seguem RFC 4180.
   `DB_TIMEZONE=-03:00` na conexão para que `TIMESTAMP` armazene UTC internamente.
 - **CSV:** BOM, `;`, CRLF, escaping RFC 4180 e sanitização de fórmula apenas em
   texto.
-- **Testes:** suíte em MySQL real, com smoke de `CHECK`, concorrência e
-  reconciliação.
+- **Testes:** suíte em MySQL real, com smoke de `CHECK`, concorrência,
+  reconciliação e bordas de autorização/segurança.
+- **Hardening:** throttle de login, headers defensivos, seeders via `config()`
+  com guard `local`, busca com wildcards literais e CSV em streaming.
 
 ## Limitações e próximos passos
 
@@ -215,6 +229,8 @@ numéricos. Campos com `;`, aspas ou quebra de linha seguem RFC 4180.
 - Um único almoxarifado/loja; sem transferência entre depósitos.
 - Sem estorno parcial, histórico completo de preços ou exclusão/inativação de
   usuário.
+- Sem expiração automática de token e sem trava de "último admin" (decisões de
+  produto pendentes).
 - Próximos passos possíveis: deploy (API + SPA + MySQL gerenciado), CI, múltiplos
   depósitos e notificações.
 
@@ -233,4 +249,6 @@ A fonte de verdade do escopo está em [`.specs/`](.specs/):
 **M8 — concluído (2026-12-09).** MVP funcional com autenticação/papéis, catálogo,
 movimentações auditáveis, alertas/dashboard, quatro relatórios com CSV seguro,
 gestão de usuários, design system responsivo e documentação com screenshots.
-Deploy público segue como pendência explícita.
+**Pós-M8:** hardening de API (throttle, headers, CSV em streaming, seeders
+isolados) com 129 testes/681 asserções. Deploy público segue como pendência
+explícita.
