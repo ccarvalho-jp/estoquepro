@@ -2,6 +2,7 @@
 
 use App\Exceptions\DomainException;
 use App\Http\Middleware\EnsureRole;
+use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
@@ -21,6 +22,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // API pura: convidados recebem 401 do handler, sem redirect para uma rota web de login.
         $middleware->redirectGuestsTo(fn () => null);
+
+        $middleware->append(SecurityHeaders::class);
 
         $middleware->alias([
             'role' => EnsureRole::class,
