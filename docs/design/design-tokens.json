@@ -1,0 +1,34 @@
+{
+  "name": "Balcão em Ordem",
+  "color": {
+    "canvas": "#F3F1EA",
+    "surface": "#FFFEFA",
+    "surfaceMuted": "#E8E6DC",
+    "ink": "#202A26",
+    "muted": "#56645D",
+    "line": "#D3D5C9",
+    "forest": "#245A45",
+    "forestHover": "#194735",
+    "forestSoft": "#E0ECE4",
+    "copper": "#A64F2B",
+    "copperSoft": "#F5E5D9",
+    "amber": "#76520A",
+    "amberSoft": "#F4E9C8",
+    "danger": "#9C342B",
+    "dangerSoft": "#F7E4E0",
+    "success": "#245A45",
+    "successSoft": "#E0ECE4",
+    "focus": "#155E75"
+  },
+  "type": {
+    "display": "Georgia, 'Times New Roman', serif",
+    "body": "'Trebuchet MS', 'Segoe UI', sans-serif",
+    "scale": { "caption": "0.75rem", "small": "0.875rem", "body": "1rem", "lead": "1.125rem", "title": "1.5rem", "display": "2rem", "numeric": "2.25rem" },
+    "lineHeight": { "tight": 1.2, "normal": 1.5, "relaxed": 1.65 }
+  },
+  "space": { "1": "0.25rem", "2": "0.5rem", "3": "0.75rem", "4": "1rem", "6": "1.5rem", "8": "2rem", "12": "3rem" },
+  "radius": { "control": "5px", "panel": "8px", "pill": "999px" },
+  "shadow": { "raised": "0 3px 12px rgb(32 42 38 / 8%)", "focus": "0 0 0 3px rgb(21 94 117 / 24%)" },
+  "motion": { "quick": "120ms", "normal": "180ms", "easing": "cubic-bezier(.2,.7,.2,1)", "rule": "Somente feedback de foco/pressão; remover transições com prefers-reduced-motion" },
+  "breakpoints": { "mobile": "600px", "tablet": "900px", "desktopMax": "1280px" }
+}
