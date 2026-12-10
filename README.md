@@ -29,6 +29,9 @@ consistente e transforma o histórico em alertas e relatórios acionáveis.
 
 ## Screenshots
 
+Capturas reais do app autenticado após o redesign “Balcão em Ordem”
+(1440/768/390).
+
 ### Desktop
 
 | Dashboard | Produtos |
@@ -248,7 +251,9 @@ A fonte de verdade do escopo está em [`.specs/`](.specs/):
 
 **M8 — concluído (2026-12-09).** MVP funcional com autenticação/papéis, catálogo,
 movimentações auditáveis, alertas/dashboard, quatro relatórios com CSV seguro,
-gestão de usuários, design system responsivo e documentação com screenshots.
+gestão de usuários e documentação.
 **Pós-M8:** hardening de API (throttle, headers, CSV em streaming, seeders
-isolados) com 129 testes/681 asserções. Deploy público segue como pendência
-explícita.
+isolados) com 129 testes/681 asserções.
+**Redesign “Balcão em Ordem” (2026-12-10):** shell operacional, navegação mobile
+com drawer, hierarquia de estoque e microcopy revisada; capturas reais
+autenticadas em 1440/768/390. Deploy público segue como pendência explícita.
