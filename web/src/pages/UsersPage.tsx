@@ -20,6 +20,7 @@ export function UsersPage() {
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [loadError, setLoadError] = useState('')
   const [notice, setNotice] = useState('')
   const [mode, setMode] = useState<FormMode | null>(null)
   const [editingId, setEditingId] = useState<number | null>(null)
@@ -30,7 +31,7 @@ export function UsersPage() {
 
   const loadPage = useCallback(async (requestedPage: number) => {
     setLoading(true)
-    setError('')
+    setLoadError('')
     try {
       const result = await listUsers(requestedPage)
       setRows(result.data)
@@ -38,7 +39,9 @@ export function UsersPage() {
       setLastPage(result.meta.last_page)
       setTotal(result.meta.total)
     } catch (cause) {
-      setError(errorMessage(cause))
+      setLoadError(errorMessage(cause))
+      setRows([])
+      setTotal(0)
     } finally { setLoading(false) }
   }, [])
 
@@ -61,6 +64,11 @@ export function UsersPage() {
     } finally { setFormLoading(false) }
   }
 
+  const focusFirstError = (errors: Partial<Record<keyof UserForm, string>>) => {
+    const first = (['name', 'email', 'password', 'role'] as const).find((key) => errors[key])
+    if (first) document.getElementById(`user-${first}`)?.focus()
+  }
+
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const validation: Partial<Record<keyof UserForm, string>> = {}
@@ -69,7 +77,7 @@ export function UsersPage() {
     if (!form.role) validation.role = 'Selecione o papel.'
     if (mode === 'create' && form.password.length < 8) validation.password = 'A senha deve ter ao menos 8 caracteres.'
     setFieldErrors(validation)
-    if (Object.keys(validation).length) return
+    if (Object.keys(validation).length) { focusFirstError(validation); return }
     setSaving(true); setError(''); setNotice('')
     try {
       if (mode === 'create') {
@@ -91,6 +99,7 @@ export function UsersPage() {
           if (messages?.[0]) mapped[key] = messages[0]
         }
         setFieldErrors(mapped)
+        focusFirstError(mapped)
       } else setError(errorMessage(cause))
     } finally { setSaving(false) }
   }
@@ -103,7 +112,8 @@ export function UsersPage() {
   return <>
     <div className="section-head"><h1>Usuários</h1>{!mode && <button className="btn" onClick={openCreate}>Novo usuário</button>}</div>
     {notice && <div className="alert success" role="status">{notice}</div>}
-    {error && <div className="alert alert-error" role="alert">{error}{!mode && <button className="btn btn-secondary btn-small" onClick={() => void loadPage(page)}>Tentar novamente</button>}</div>}
+    {loadError && <div className="alert alert-error" role="alert" aria-live="polite">{loadError}{!mode && <button className="btn btn-secondary btn-small" onClick={() => void loadPage(page)}>Tentar novamente</button>}</div>}
+    {error && <div className="alert alert-error" role="alert">{error}</div>}
     {mode && <section className="form-card" aria-busy={formLoading}>
       <h2>{mode === 'create' ? 'Novo usuário' : 'Editar usuário'}</h2>
       {formLoading ? <p>Carregando usuário...</p> : <form onSubmit={event => void submit(event)} noValidate>
@@ -114,7 +124,7 @@ export function UsersPage() {
         <div className="actions"><button className="btn" type="submit" disabled={saving}>{saving ? 'Salvando...' : 'Salvar'}</button><button className="btn btn-secondary" type="button" onClick={closeForm} disabled={saving}>Cancelar</button></div>
       </form>}
     </section>}
-    {loading ? <p>Carregando usuários...</p> : <>
+    {loading ? <p role="status" aria-live="polite">Carregando usuários...</p> : loadError ? null : <>
       <div className="table-wrap desktop-users"><table><thead><tr><th scope="col">Nome</th><th scope="col">E-mail</th><th scope="col">Papel</th><th scope="col">Ações</th></tr></thead><tbody>
         {rows.length === 0 ? <tr><td colSpan={4}>Nenhum usuário encontrado.</td></tr> : rows.map(user => <tr key={user.id}><td>{user.name}</td><td>{user.email}</td><td><span className={`badge ${user.role === 'admin' ? 'badge-active' : 'badge-inactive'}`}>{user.role === 'admin' ? 'Admin' : 'Operador'}</span></td><td><button className="btn btn-secondary btn-small" onClick={() => void editUser(user.id)}>Editar</button></td></tr>)}
       </tbody></table></div>

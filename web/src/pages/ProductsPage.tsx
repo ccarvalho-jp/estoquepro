@@ -13,7 +13,7 @@ export function ProductsPage() {
    const [categoryError, setCategoryError] = useState(false)
   const [page, setPage] = useState(1), [lastPage, setLastPage] = useState(1), [total, setTotal] = useState(0)
   const [query, setQuery] = useState(''), [search, setSearch] = useState(''), [category, setCategory] = useState(''), [inactive, setInactive] = useState(false)
-  const [loading, setLoading] = useState(true), [error, setError] = useState(''), [pending, setPending] = useState<{id:number; action:'delete'|'deactivate'} | null>(null)
+  const [loading, setLoading] = useState(true), [error, setError] = useState(''), [actionError, setActionError] = useState(''), [pending, setPending] = useState<{id:number; action:'delete'|'deactivate'} | null>(null)
   const load = useCallback(async () => {
     setLoading(true)
     try { const result: ProductListResponse = await listProducts({ q: search, category_id: category, include_inactive: inactive, page }); setItems(result.data); setLastPage(result.meta.last_page); setTotal(result.meta.total); setError('') }
@@ -23,11 +23,12 @@ export function ProductsPage() {
    const loadCategories = useCallback(async () => { try { setCategories(await listCategories()); setCategoryError(false) } catch { setCategoryError(true) } }, [])
    useEffect(() => { void Promise.resolve().then(loadCategories) }, [loadCategories])
   useEffect(() => { void Promise.resolve().then(load) }, [load])
-  async function act(id: number, action: 'delete'|'deactivate') { try { if (action === 'delete') await deleteProduct(id); else await setProductStatus(id, false); setPending(null); await load() } catch (e) { setError(e instanceof ApiError && e.code === 'PRODUTO_COM_MOVIMENTACOES' ? 'Produto possui movimentações. Inative o produto.' : e instanceof ApiError && e.status === 403 ? 'Sem permissão para realizar esta ação.' : e instanceof ApiError && e.status === 404 ? 'Produto não encontrado.' : 'Não foi possível concluir a ação.') } }
-  async function reactivate(id: number) { try { await setProductStatus(id, true); await load() } catch { setError('Não foi possível alterar o status do produto.') } }
+  async function act(id: number, action: 'delete'|'deactivate') { setActionError(''); try { if (action === 'delete') await deleteProduct(id); else await setProductStatus(id, false); setPending(null); await load() } catch (e) { setPending(null); setActionError(e instanceof ApiError && e.code === 'PRODUTO_COM_MOVIMENTACOES' ? 'Produto possui movimentações. Inative o produto.' : e instanceof ApiError && e.status === 403 ? 'Sem permissão para realizar esta ação.' : e instanceof ApiError && e.status === 404 ? 'Produto não encontrado.' : 'Não foi possível concluir a ação.') } }
+  async function reactivate(id: number) { setActionError(''); try { await setProductStatus(id, true); await load() } catch { setActionError('Não foi possível alterar o status do produto.') } }
    return <main><div className="section-head page-head"><div><h1>Produtos</h1><p className="muted">{total} produtos cadastrados</p></div>{admin && <Link className="btn" to="/products/new">Novo produto</Link>}</div>
      {categoryError && <div className="alert"><span role="status" aria-live="polite">Produtos carregados. A lista de categorias não está disponível; a busca por nome e SKU continua ativa.</span> <button className="btn btn-secondary btn-small" onClick={() => void loadCategories()}>Tentar carregar categorias</button></div>}
-    <form className="filters" onSubmit={e => { e.preventDefault(); setSearch(query); setPage(1) }}><label>Buscar produtos <input aria-label="Buscar produtos" value={query} onChange={e => setQuery(e.target.value)} /></label><button className="btn">Buscar</button>
+     {actionError && <div className="alert alert-error" role="alert" aria-live="polite">{actionError} <button className="btn btn-secondary btn-small" onClick={() => setActionError('')}>Fechar</button></div>}
+    <form className="filters" onSubmit={e => { e.preventDefault(); setSearch(query); setPage(1) }}><label>Buscar produtos <input value={query} onChange={e => setQuery(e.target.value)} /></label><button className="btn">Buscar</button>
       <label>Categoria <select value={category} onChange={e => { setCategory(e.target.value); setPage(1) }}><option value="">Todas as categorias</option>{categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
       <label><input type="checkbox" checked={inactive} onChange={e => { setInactive(e.target.checked); setPage(1) }} /> Incluir inativos</label></form>
      {loading ? <div className="skeleton-list" aria-label="Carregando produtos"><i/><i/><i/></div> : error ? <div className="alert alert-error" role="alert"><p>{error}</p><button className="btn btn-secondary" onClick={() => void load()}>Tentar novamente</button></div> : items.length === 0 ? <p className="empty-state">Nenhum produto encontrado.</p> : <>

@@ -68,7 +68,10 @@ export class ApiClient {
         this.clearToken()
         this.unauthorizedHandler?.()
       }
-      throw new ApiError(response.status, errorBody.code, errorBody.message ?? response.statusText, errorBody.details, errorBody.errors)
+      const message = response.status >= 500
+        ? 'Erro interno do servidor. Tente novamente.'
+        : (errorBody.message ?? response.statusText)
+      throw new ApiError(response.status, errorBody.code, message, errorBody.details, errorBody.errors)
     }
     return response
   }

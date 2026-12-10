@@ -13,12 +13,13 @@ export async function listProducts(params: ProductListParams = {}): Promise<Prod
 }
 export async function listAllProducts(includeInactive = false): Promise<Product[]> {
   const first = await listProducts({ include_inactive: includeInactive, page: 1 })
-  const products = [...first.data]
   const lastPage = Math.min(first.meta.last_page, 50)
-  for (let page = 2; page <= lastPage; page += 1) {
-    products.push(...(await listProducts({ include_inactive: includeInactive, page })).data)
-  }
-  return products
+  const rest = await Promise.all(
+    Array.from({ length: Math.max(0, lastPage - 1) }, (_, index) =>
+      listProducts({ include_inactive: includeInactive, page: index + 2 }),
+    ),
+  )
+  return [...first.data, ...rest.flatMap((page) => page.data)]
 }
 export async function getProduct(id: string | number): Promise<Product> { return (await apiClient.request<{ product: Product }>(`/products/${id}`)).product }
 export async function createProduct(payload: ProductPayload): Promise<Product> { return (await apiClient.request<{ product: Product }>('/products', { method: 'POST', body: JSON.stringify(payload) })).product }
