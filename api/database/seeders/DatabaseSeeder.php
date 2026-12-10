@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        if (app()->environment('local') && filter_var(env('SEED_DEMO', false), FILTER_VALIDATE_BOOLEAN)) {
+        if (app()->environment('local') && filter_var(config('demo.seed', false), FILTER_VALIDATE_BOOLEAN)) {
             $this->call(DemoSeeder::class);
         }
     }

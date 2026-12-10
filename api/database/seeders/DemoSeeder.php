@@ -15,9 +15,13 @@ class DemoSeeder extends Seeder
 {
     public function run(): void
     {
+        if (! app()->environment('local')) {
+            return;
+        }
+
         DB::transaction(function () {
-            $admin = User::firstOrCreate(['email' => env('DEMO_ADMIN_EMAIL', 'admin@estoquepro.local')], ['name' => 'Admin Demo', 'password' => Hash::make(env('DEMO_ADMIN_PASSWORD', 'password')), 'role' => 'admin']);
-            $operator = User::firstOrCreate(['email' => env('DEMO_OPERATOR_EMAIL', 'operador@estoquepro.local')], ['name' => 'Operador Demo', 'password' => Hash::make(env('DEMO_OPERATOR_PASSWORD', 'password')), 'role' => 'operador']);
+            $admin = User::firstOrCreate(['email' => config('demo.admin_email')], ['name' => 'Admin Demo', 'password' => Hash::make((string) config('demo.admin_password')), 'role' => 'admin']);
+            $operator = User::firstOrCreate(['email' => config('demo.operator_email')], ['name' => 'Operador Demo', 'password' => Hash::make((string) config('demo.operator_password')), 'role' => 'operador']);
             $categories = collect(['Alimentos', 'Bebidas', 'Limpeza', 'Escritório', 'Eletrônicos'])->map(fn ($name) => Category::firstOrCreate(['name' => $name]));
             $suppliers = collect(['Fornecedor Norte', 'Fornecedor Sul', 'Distribuidora Central', 'Atacado Brasil'])->map(fn ($name) => Supplier::firstOrCreate(['name' => $name]));
             $targets = [15, 2, 0, 8, 30, 1, 12, 6, 0, 25, 4, 10];
