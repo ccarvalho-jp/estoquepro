@@ -1,7 +1,7 @@
 # STATE — EstoquePro
 
 Atualizado em: 2026-12-10
-Fase: pós-M8 — hardening ECC de backend; frontend em refactor visual pelo Maestro
+Fase: pós-M8 — hardening ECC de backend; redesign “Balcão em Ordem” revisado e E2E final concluído
 
 ## Decisões técnicas
 
@@ -35,6 +35,8 @@ Fase: pós-M8 — hardening ECC de backend; frontend em refactor visual pelo Mae
 | 2026-12-10 | CSV em streaming por chunks de 500 (eager por chunk) | Evita buffer do arquivo inteiro em memória | Offset pagination em bases muito grandes | — |
 | 2026-12-10 | Seeders leem `config('demo.*')` e `DemoSeeder` tem guard `local` | Funciona com `config:cache` e impede demo em produção | Duplicação mínima de config | — |
 | 2026-12-10 | `APP_TIMEZONE` default `America/Fortaleza` | Alinha spec/deploy sem `.env` | Exige `DB_TIMEZONE` coerente | — |
+| 2026-12-10 | Front: debounce na busca de relatórios, fan-out paralelo de páginas, erros de ação separados e `strict` TS | Corrige review React/perf sem mudar o design | Um commit de front maior | — |
+| 2026-12-10 | Front: foco em diálogo/erros, aria-live, filename CSV sanitizado e 5xx genérico | A11y/segurança sem alterar layout/tipografia/cores | Pequenas mudanças de comportamento | — |
 
 ## Bloqueios ativos
 
@@ -79,7 +81,7 @@ Fase: pós-M8 — hardening ECC de backend; frontend em refactor visual pelo Mae
 ## Sessão atual
 
 **Última atividade:** 2026-12-09
-**Feature em progresso:** nenhuma — hardening de backend concluído; `web/` em refactor visual pelo Maestro
-**Próxima ação:** aguardar o design do front; depois lane de review ECC (`a11y-architect`, `react-reviewer`, `browser-qa`) + E2E final. Não escrever em `web/` até o aviso.
+**Feature em progresso:** nenhuma — redesign “Balcão em Ordem” revisado; E2E front 52/52 concluído
+**Próxima ação:** deploy público (pendência) ou próximo projeto da fila (SciWrite) conforme o Maestro. Não iniciar SciWrite/Foco sem ordem.
 **Contexto a carregar:** `PROJECT.md`, `ROADMAP.md`, `STATE.md`, `README.md`, `docs/SKILLS.md`.
 **Contexto a carregar:** `PROJECT.md`, `ROADMAP.md`, `features/mvp/spec.md`, `features/mvp/tasks.md`.

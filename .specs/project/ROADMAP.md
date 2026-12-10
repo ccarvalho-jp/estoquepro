@@ -81,6 +81,15 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
   Suíte: 129 testes / 681 asserções (+8). Pendências de decisão: expiração de token
   e guarda de último admin. `web/` segue congelado para o backend durante o
   refactor visual.
+- **Pós-M8 — redesign “Balcão em Ordem” + review front (2026-12-10):** commits
+  `4f8ca6d`, `4037c85`, `f960ae5`, `396e3cc`; review ECC (`code-reviewer`,
+  `designer/a11y`, `security-reviewer`) e correções sem alterar o design:
+  debounce de relatórios, fan-out paralelo, erros de ação separados, foco em
+  diálogo/erros, aria-live, filename CSV sanitizado, 5xx genérico e strict TS.
+  E2E funcional 52/52 (API + smoke UI) em banco descartável; screenshots reais
+  substituídos em `docs/screenshots/`; `php artisan test` 129/681; build/lint;
+  reconcile limpo. Pendências: TTL de token, CSP/localStorage e testes de
+  componente no front.
 
 ## Fora do roadmap (deferred)
 
