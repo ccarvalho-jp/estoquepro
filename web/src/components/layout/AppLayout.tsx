@@ -1,24 +1,26 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../../app/auth-context'
+import { Icon } from '../Icon'
 
 const links = [
-  ['/', 'Painel'], ['/products', 'Produtos'], ['/movements', 'Movimentações'],
-  ['/reports', 'Relatórios'], ['/users', 'Usuários'],
-]
+  ['/','Painel','panel'], ['/products','Produtos','products'],
+  ['/movements','Movimentações','movement'], ['/reports','Relatórios','report'],
+  ['/users','Usuários','users'],
+] as const
 
 export function AppLayout() {
   const { logout, user } = useAuth()
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
-  const menuRef = useRef<HTMLElement>(null)
+  const drawerRef = useRef<HTMLElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const visibleLinks = links.filter(([to]) => to !== '/users' || user?.role === 'admin')
+
   useEffect(() => {
     if (!menuOpen) return
-    const focusables = () => menuRef.current?.querySelectorAll<HTMLElement>('a, button:not([disabled])')
-    const first = focusables()?.[0]
-    first?.focus()
+    const focusables = () => drawerRef.current?.querySelectorAll<HTMLElement>('a, button:not([disabled])')
+    const focusTimer = window.setTimeout(() => focusables()?.[0]?.focus(), 0)
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') { setMenuOpen(false); triggerRef.current?.focus() }
       if (event.key === 'Tab') {
@@ -30,23 +32,25 @@ export function AppLayout() {
       }
     }
     document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
+    document.body.classList.add('drawer-visible')
+    return () => { window.clearTimeout(focusTimer); document.removeEventListener('keydown', onKey); document.body.classList.remove('drawer-visible') }
   }, [menuOpen])
-  return <>
-    <header className={`topbar${menuOpen ? ' menu-open' : ''}`}>
-      <strong className="brand">EstoquePro</strong>
-      <button ref={triggerRef} className="menu-trigger" aria-label="Abrir navegação" aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}><span></span><span></span><span></span></button>
-      <div className={`nav-backdrop ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen(false)} />
-      <nav ref={menuRef} id="main-navigation" className={menuOpen ? 'navigation open' : 'navigation'} aria-label="Navegação principal" role={menuOpen ? 'dialog' : undefined} aria-modal={menuOpen ? true : undefined}>
-        <div className="drawer-heading"><strong>Menu</strong><button className="drawer-close" aria-label="Fechar navegação" onClick={() => setMenuOpen(false)}>×</button></div>
-        {visibleLinks.map(([to, label]) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'} onClick={() => setMenuOpen(false)}>{label}</NavLink>)}
-      </nav>
-      <div className="session-user" title={user?.email}>
-        <span className="session-avatar" aria-hidden="true">{user?.name?.charAt(0).toUpperCase() ?? 'U'}</span>
-        <span className="session-name">{user?.name}</span>
-        <button className="logout" onClick={() => { void logout().finally(() => navigate('/login', { replace: true })) }}>Sair</button>
-      </div>
-    </header>
-    <main className="content"><Outlet /></main>
-  </>
+
+  const closeMenu = () => { setMenuOpen(false); if (menuOpen) triggerRef.current?.focus() }
+  const navigation = <nav aria-label="Navegação principal">{visibleLinks.map(([to,label,icon]) => <NavLink key={to} to={to} end={to === '/'} className={({isActive}) => `nav-link${isActive ? ' active' : ''}`} onClick={closeMenu}><Icon name={icon}/><span>{label}</span></NavLink>)}</nav>
+  const signOut = () => { void logout().finally(() => navigate('/login',{replace:true})) }
+
+  return <div className="app-shell">
+    <a className="skip-link" href="#main-content">Pular para o conteúdo</a>
+    <button ref={triggerRef} className="menu-trigger" aria-label="Abrir navegação" aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(true)}><Icon name="menu"/></button>
+    <div className={`nav-backdrop${menuOpen ? ' open' : ''}`} onClick={closeMenu} aria-hidden="true" />
+    <aside ref={drawerRef} id="mobile-navigation" className={`sidebar${menuOpen ? ' open' : ''}`} aria-label="Menu do EstoquePro" role={menuOpen ? 'dialog' : 'complementary'} aria-modal={menuOpen || undefined}>
+      <div className="brand"><span className="brand-mark" aria-hidden="true">E</span><span>EstoquePro</span></div>
+      <div className="nav-caption">Estoque</div>
+      {navigation}
+      <div className="sidebar-footer"><div className="profile"><span className="session-avatar" aria-hidden="true">{user?.name?.charAt(0).toUpperCase() ?? 'U'}</span><span className="profile-copy"><strong>{user?.name}</strong><small>{user?.role === 'admin' ? 'Administrador' : 'Operador'}</small></span></div><button className="logout" onClick={signOut}>Sair</button></div>
+      <button className="drawer-close" aria-label="Fechar navegação" onClick={closeMenu}><Icon name="close"/></button>
+    </aside>
+    <main className="content" id="main-content" tabIndex={-1}><Outlet /></main>
+  </div>
 }

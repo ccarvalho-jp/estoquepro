@@ -11,7 +11,7 @@ export function LoginPage() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
 
-  if (loading) return <main className="placeholder">Carregando...</main>
+  if (loading) return <main className="placeholder" role="status" aria-busy="true">Carregando acesso...</main>
   if (isAuthenticated) return <Navigate to="/" replace />
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -35,7 +35,8 @@ export function LoginPage() {
   }
 
   return <main className="login-card">
-    <h1>Entrar</h1>
+    <h1>Entrar no EstoquePro</h1>
+    <p className="muted">Acesse o estoque da sua equipe</p>
     <form className="login-form" onSubmit={handleSubmit}>
       <label htmlFor="email">E-mail</label>
       <input id="email" type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />
