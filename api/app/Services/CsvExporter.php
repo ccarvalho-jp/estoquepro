@@ -20,11 +20,18 @@ class CsvExporter
 
     public function stream(string $filename, array $headers, iterable $rows): StreamedResponse
     {
-        $content = $this->toString($headers, $rows);
-
         return new StreamedResponse(
-            static function () use ($content): void {
-                echo $content;
+            function () use ($headers, $rows): void {
+                echo "\xEF\xBB\xBF";
+                echo $this->record($headers);
+
+                $count = 0;
+                foreach ($rows as $row) {
+                    echo $this->record($row);
+                    if (++$count % 500 === 0) {
+                        flush();
+                    }
+                }
             },
             200,
             [

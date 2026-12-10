@@ -37,6 +37,22 @@ class CsvExporterTest extends TestCase
         $this->assertSame("\xEF\xBB\xBFName;Value\r\n", (new CsvExporter())->toString(['Name', 'Value'], []));
     }
 
+    public function test_stream_consumes_a_generator_without_changing_the_body(): void
+    {
+        $rows = (function (): \Generator {
+            yield ['Ana'];
+            yield ['Bia'];
+        })();
+
+        $response = (new CsvExporter())->stream('report.csv', ['Name'], $rows);
+
+        ob_start();
+        $response->sendContent();
+        $body = ob_get_clean();
+
+        $this->assertSame("\xEF\xBB\xBFName\r\nAna\r\nBia\r\n", $body);
+    }
+
     public function test_stream_returns_csv_attachment_with_same_body(): void
     {
         $exporter = new CsvExporter();
