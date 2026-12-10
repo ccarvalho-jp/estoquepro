@@ -29,8 +29,8 @@ consistente e transforma o histórico em alertas e relatórios acionáveis.
 
 ## Screenshots
 
-Capturas reais do app autenticado após o redesign “Balcão em Ordem”
-(1440/768/390).
+Capturas reais do app autenticado após o redesign “Balcão em Ordem”, em viewport
+(1440×900 desktop, 390×844 mobile) com dados da demo oficial.
 
 ### Desktop
 
@@ -55,6 +55,17 @@ Capturas reais do app autenticado após o redesign “Balcão em Ordem”
 | Ações de produto | Formulário de produto |
 |---|---|
 | <img src="docs/screenshots/acoes-produto.png" width="420" alt="Ações de produto: editar, excluir, inativar"> | <img src="docs/screenshots/produto-form.png" width="420" alt="Formulário de produto com margem"> |
+
+## Usabilidade
+
+O redesign segue a direção **“Balcão em Ordem”**: app operacional, denso e escaneável,
+com **uma ação primária por tela**, linguagem de trabalho (saldo, repor, estornar) e
+**cobre como assinatura de limiar** (mínimos e déficit). O painel abre respondendo
+*saudável? → o que mudou? → o que fazer?*.
+
+O relatório completo — avaliação heurística (Nielsen), click-path dos fluxos críticos,
+acessibilidade (WCAG 2.2 AA), responsividade, estados e limitações honestas — está em
+[`docs/USABILIDADE.md`](docs/USABILIDADE.md).
 
 ## Funcionalidades do MVP
 
