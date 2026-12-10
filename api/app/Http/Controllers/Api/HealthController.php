@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Throwable;
 
 class HealthController
@@ -15,7 +16,9 @@ class HealthController
     {
         try {
             DB::connection()->select('SELECT 1');
-        } catch (Throwable) {
+        } catch (Throwable $exception) {
+            Log::warning('Healthcheck do banco de dados falhou.', ['exception' => $exception]);
+
             return response()->json([
                 'status' => 'error',
                 'db' => 'down',
