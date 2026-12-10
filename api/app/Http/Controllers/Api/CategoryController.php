@@ -10,6 +10,7 @@ use App\Http\Resources\CategoryResource;
 use App\Models\Category;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Response;
 
 class CategoryController extends Controller
 {
@@ -29,7 +30,7 @@ class CategoryController extends Controller
         return response()->json(['category' => new CategoryResource($category)]);
     }
 
-    public function destroy(Category $category): JsonResponse
+    public function destroy(Category $category): Response
     {
         $count = $category->products()->count();
         if ($count > 0) {
@@ -43,7 +44,7 @@ class CategoryController extends Controller
             }
             throw $exception;
         }
-        return response()->json(null, 204);
+        return response()->noContent();
     }
 
     private function isForeignKeyViolation(QueryException $exception): bool

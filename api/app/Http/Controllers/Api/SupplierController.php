@@ -10,6 +10,7 @@ use App\Http\Resources\SupplierResource;
 use App\Models\Supplier;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Response;
 
 class SupplierController extends Controller
 {
@@ -29,7 +30,7 @@ class SupplierController extends Controller
         return response()->json(['supplier' => new SupplierResource($supplier)]);
     }
 
-    public function destroy(Supplier $supplier): JsonResponse
+    public function destroy(Supplier $supplier): Response
     {
         $count = $supplier->products()->count();
         if ($count > 0) {
@@ -43,7 +44,7 @@ class SupplierController extends Controller
             }
             throw $exception;
         }
-        return response()->json(null, 204);
+        return response()->noContent();
     }
 
     private function isForeignKeyViolation(QueryException $exception): bool

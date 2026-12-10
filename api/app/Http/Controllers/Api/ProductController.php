@@ -36,10 +36,12 @@ class ProductController extends Controller
         $term = trim((string) $request->query('q', ''));
 
         if ($term !== '') {
-            $query->where(function ($builder) use ($term) {
-                $builder->where('name', 'like', "%{$term}%")
-                    ->orWhere('sku', 'like', "%{$term}%")
-                    ->orWhereHas('category', fn ($category) => $category->where('name', 'like', "%{$term}%"));
+            $escaped = $this->escapeLike($term);
+
+            $query->where(function ($builder) use ($escaped) {
+                $builder->where('name', 'like', "%{$escaped}%")
+                    ->orWhere('sku', 'like', "%{$escaped}%")
+                    ->orWhereHas('category', fn ($category) => $category->where('name', 'like', "%{$escaped}%"));
             });
         }
 
@@ -203,7 +205,7 @@ class ProductController extends Controller
         return $data;
     }
 
-    private function rethrowSkuViolation(QueryException $exception): void
+    private function rethrowSkuViolation(QueryException $exception): never
     {
         if ($exception->getCode() === '23000' && str_contains($exception->getMessage(), 'products_sku_unique')) {
             throw new DomainException(
@@ -217,6 +219,12 @@ class ProductController extends Controller
 
     private function isForeignKeyViolation(QueryException $exception): bool
     {
-        return $exception->getCode() === '23000' && str_contains($exception->getMessage(), 'foreign key');
+        return ($exception->errorInfo[0] ?? $exception->getCode()) === '23000'
+            && (int) ($exception->errorInfo[1] ?? 0) === 1451;
+    }
+
+    private function escapeLike(string $value): string
+    {
+        return str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $value);
     }
 }

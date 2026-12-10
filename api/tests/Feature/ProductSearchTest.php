@@ -116,7 +116,25 @@ class ProductSearchTest extends TestCase
             ->assertJsonPath('data.0.name', 'Água');
     }
 
-    public function test_page_beyond_last_returns_empty_data_with_coherent_meta(): void
+    public function test_like_wildcards_are_treated_literally(): void
+{
+    $token = $this->operatorToken();
+    Product::factory()->create(['name' => 'Desconto 10%', 'sku' => 'PCT-1']);
+    Product::factory()->create(['name' => 'Normal', 'sku' => 'NOR-1']);
+
+    $this->withToken($token)
+        ->getJson('/api/products?q=%25')
+        ->assertOk()
+        ->assertJsonPath('meta.total', 1)
+        ->assertJsonPath('data.0.name', 'Desconto 10%');
+
+    $this->withToken($token)
+        ->getJson('/api/products?q=_')
+        ->assertOk()
+        ->assertJsonPath('meta.total', 0);
+}
+
+public function test_page_beyond_last_returns_empty_data_with_coherent_meta(): void
     {
         Product::factory()->count(3)->create();
 
