@@ -238,7 +238,7 @@ emitido em streaming, em chunks de 500 linhas, com eager loading por chunk.
 
 ## Limitações e próximos passos
 
-- **Deploy público adiado** por decisão de 2026-12-09; por ora, execução local.
+- **Deploy público:** web em https://estoquepro-web.vercel.app · API em https://api-production-0bc46381.up.railway.app (Railway + MySQL gerenciado). Login demo: `admin@estoquepro.local` / `password` (admin) e `operador@estoquepro.local` / `password` (operador).
 - Sem e-mail/WhatsApp/notificações externas; sem leitor de código de barras.
 - Um único almoxarifado/loja; sem transferência entre depósitos.
 - Sem estorno parcial, histórico completo de preços ou exclusão/inativação de
@@ -267,4 +267,4 @@ gestão de usuários e documentação.
 isolados) com 129 testes/681 asserções.
 **Redesign “Balcão em Ordem” (2026-12-10):** shell operacional, navegação mobile
 com drawer, hierarquia de estoque e microcopy revisada; capturas reais
-autenticadas em 1440/768/390. Deploy público segue como pendência explícita.
+autenticadas em 1440/768/390. Deploy público ativo (web + API — ver links nas Limitações).
