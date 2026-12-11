@@ -1,0 +1,11 @@
+.git
+.gitignore
+**/.env
+**/.env.*
+api/vendor
+web/node_modules
+web/dist
+docs
+.specs
+.github
+node_modules

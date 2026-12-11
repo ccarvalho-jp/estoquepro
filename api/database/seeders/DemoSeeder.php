@@ -15,7 +15,8 @@ class DemoSeeder extends Seeder
 {
     public function run(): void
     {
-        if (! app()->environment('local')) {
+        // Roda em local OU quando explicitamente habilitado (demo em produção: SEED_DEMO=true).
+        if (! app()->environment('local') && ! filter_var(config('demo.seed', false), FILTER_VALIDATE_BOOLEAN)) {
             return;
         }
 
