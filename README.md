@@ -1,104 +1,106 @@
 # EstoquePro
 
-Sistema de gestão de estoque para pequenos negócios: saber o que tem, o que está
-acabando e o que não vende — sem planilha e sem perder dinheiro.
+Inventory management system for small businesses: know what you have, what's
+running out, and what doesn't sell — no spreadsheets, no lost money.
 
-## Problema
+## Problem
 
-Pequenos negócios perdem dinheiro porque não sabem o que está em estoque, o que
-está próximo do fim e quais produtos não giram. Planilhas desatualizadas escondem
-ruptura, excesso e capital parado.
+Small businesses lose money because they don't know what's in stock, what's
+about to run out, and which products don't move. Outdated spreadsheets hide
+stockouts, excess, and tied-up capital.
 
-## Público e proposta
+## Audience and proposal
 
-| Ator | O que faz |
+| Actor | What they do |
 |---|---|
-| **Administrador** | Gerencia usuários, catálogo, preços, alertas e relatórios. |
-| **Operador (estoquista)** | Registra entradas/saídas e consulta estoque, dashboard e relatórios; não altera preços nem gerencia usuários. |
+| **Administrator** | Manages users, catalog, prices, alerts, and reports. |
+| **Operator (stock clerk)** | Records stock in/out and views inventory, dashboard, and reports; cannot change prices or manage users. |
 
-O EstoquePro registra cada entrada/saída como um fato imutável, mantém o saldo
-consistente e transforma o histórico em alertas e relatórios acionáveis.
+EstoquePro records every stock in/out as an immutable fact, keeps the balance
+consistent, and turns the history into actionable alerts and reports.
 
 ## Stack
 
 - **API:** Laravel 12 · PHP 8.2 · Laravel Sanctum (tokens)
 - **Web:** React 19 · Vite · TypeScript
-- **Banco:** MySQL 8
-- **Ambiente local:** Docker Compose (MySQL) + `api/` + `web/`
-- **Arquitetura:** monorepo, API stateless + SPA
+- **Database:** MySQL 8
+- **Local environment:** Docker Compose (MySQL) + `api/` + `web/`
+- **Architecture:** monorepo, stateless API + SPA
 
 ## Screenshots
 
-Capturas reais do app autenticado após o redesign “Balcão em Ordem”, em viewport
-(1440×900 desktop, 390×844 mobile) com dados da demo oficial.
+Real screenshots of the authenticated app after the "Balcão em Ordem" ("Counter
+in Order") redesign, at desktop (1440×900) and mobile (390×844) viewports with
+official demo data.
 
 ### Desktop
 
-| Dashboard | Produtos |
+| Dashboard | Products |
 |---|---|
-| <img src="docs/screenshots/dashboard.png" width="420" alt="Dashboard com KPIs e alertas"> | <img src="docs/screenshots/produtos.png" width="420" alt="Lista de produtos com busca e paginação"> |
-| **Movimentações** | **Relatórios** |
-| <img src="docs/screenshots/movimentacoes.png" width="420" alt="Histórico de movimentações e estorno"> | <img src="docs/screenshots/relatorios.png" width="420" alt="Relatórios com filtros e CSV"> |
-| **Usuários (admin)** | **Login** |
-| <img src="docs/screenshots/usuarios.png" width="420" alt="Gestão de usuários"> | <img src="docs/screenshots/login.png" width="420" alt="Tela de login"> |
+| <img src="docs/screenshots/dashboard.png" width="420" alt="Dashboard with KPIs and alerts"> | <img src="docs/screenshots/produtos.png" width="420" alt="Product list with search and pagination"> |
+| **Movements** | **Reports** |
+| <img src="docs/screenshots/movimentacoes.png" width="420" alt="Movement history and reversal"> | <img src="docs/screenshots/relatorios.png" width="420" alt="Reports with filters and CSV"> |
+| **Users (admin)** | **Login** |
+| <img src="docs/screenshots/usuarios.png" width="420" alt="User management"> | <img src="docs/screenshots/login.png" width="420" alt="Login screen"> |
 
 ### Mobile
 
-| Dashboard | Produtos | Movimentações |
+| Dashboard | Products | Movements |
 |---|---|---|
-| <img src="docs/screenshots/dashboard-mobile.png" width="220" alt="Dashboard mobile"> | <img src="docs/screenshots/produtos-mobile.png" width="220" alt="Produtos em cards no mobile"> | <img src="docs/screenshots/movimentacoes-mobile.png" width="220" alt="Movimentações no mobile"> |
-| **Relatórios** | **Usuários** | **Navegação** |
-| <img src="docs/screenshots/relatorios-mobile.png" width="220" alt="Relatórios no mobile"> | <img src="docs/screenshots/usuarios-mobile.png" width="220" alt="Usuários no mobile"> | <img src="docs/screenshots/nav-mobile.png" width="220" alt="Menu lateral mobile"> |
+| <img src="docs/screenshots/dashboard-mobile.png" width="220" alt="Mobile dashboard"> | <img src="docs/screenshots/produtos-mobile.png" width="220" alt="Products as cards on mobile"> | <img src="docs/screenshots/movimentacoes-mobile.png" width="220" alt="Movements on mobile"> |
+| **Reports** | **Users** | **Navigation** |
+| <img src="docs/screenshots/relatorios-mobile.png" width="220" alt="Reports on mobile"> | <img src="docs/screenshots/usuarios-mobile.png" width="220" alt="Users on mobile"> | <img src="docs/screenshots/nav-mobile.png" width="220" alt="Mobile side menu"> |
 
-### Ações e formulário de produto
+### Product actions and form
 
-| Ações de produto | Formulário de produto |
+| Product actions | Product form |
 |---|---|
-| <img src="docs/screenshots/acoes-produto.png" width="420" alt="Ações de produto: editar, excluir, inativar"> | <img src="docs/screenshots/produto-form.png" width="420" alt="Formulário de produto com margem"> |
+| <img src="docs/screenshots/acoes-produto.png" width="420" alt="Product actions: edit, delete, deactivate"> | <img src="docs/screenshots/produto-form.png" width="420" alt="Product form with margin"> |
 
-## Usabilidade
+## Usability
 
-O redesign segue a direção **“Balcão em Ordem”**: app operacional, denso e escaneável,
-com **uma ação primária por tela**, linguagem de trabalho (saldo, repor, estornar) e
-**cobre como assinatura de limiar** (mínimos e déficit). O painel abre respondendo
-*saudável? → o que mudou? → o que fazer?*.
+The redesign follows the **"Balcão em Ordem"** direction: an operational, dense,
+scannable app with **one primary action per screen**, work language (balance,
+restock, reverse), and **copper as the threshold signature color** (minimums and
+deficits). The dashboard opens by answering *healthy? → what changed? → what to
+do?*.
 
-O relatório completo — avaliação heurística (Nielsen), click-path dos fluxos críticos,
-acessibilidade (WCAG 2.2 AA), responsividade, estados e limitações honestas — está em
-[`docs/USABILIDADE.md`](docs/USABILIDADE.md).
+The full report — heuristic evaluation (Nielsen), click-paths for critical
+flows, accessibility (WCAG 2.2 AA), responsiveness, states, and honest
+limitations — is in [`docs/USABILIDADE.md`](docs/USABILIDADE.md).
 
-## Funcionalidades do MVP
+## MVP features
 
-- **Autenticação e papéis:** login/logout/me com token Sanctum; admin e operador;
-  rotas de escrita protegidas no backend e na UI.
-- **Catálogo:** CRUD de categorias, fornecedores e produtos; SKU único normalizado;
-  preços em centavos; margem abaixo do custo com confirmação registrada;
-  exclusão apenas sem movimentações, inativação preservando histórico.
-- **Movimentações:** entrada e saída com validação de saldo e lock transacional;
-  motivo obrigatório em saída; histórico imutável; estorno integral por movimento
-  inverso; produto inativo não recebe movimento novo, mas permite estorno.
-- **Alertas e dashboard:** produtos ativos com saldo `<=` mínimo (inclusive mínimo
-  zero), ordenados por déficit; KPIs de ativos, valor de estoque, alertas e
-  movimentos do dia; últimos 10 movimentos.
-- **Relatórios e CSV:** posição de estoque, movimentações por período, abaixo do
-  mínimo e mais saídas do mês; JSON paginado em 20 e CSV completo com os mesmos
-  filtros.
-- **Usuários:** gestão exclusiva do admin, sem exclusão/inativação no MVP.
+- **Authentication and roles:** login/logout/me with Sanctum token; admin and
+  operator; write routes protected in the back end and the UI.
+- **Catalog:** CRUD for categories, suppliers, and products; unique normalized
+  SKU; prices in cents; below-cost margin with recorded confirmation; deletion
+  only when there are no movements, deactivation preserving history.
+- **Movements:** stock in/out with balance validation and transactional lock;
+  mandatory reason for stock out; immutable history; full reversal via inverse
+  movement; inactive products receive no new movements but allow reversals.
+- **Alerts and dashboard:** active products with balance `<=` minimum (including
+  zero minimum), ordered by deficit; KPIs for active products, inventory value,
+  alerts, and today's movements; latest 10 movements.
+- **Reports and CSV:** stock position, movements by period, below-minimum, and
+  top stock-outs of the month; JSON paginated by 20 and full CSV with the same
+  filters.
+- **Users:** admin-only management, no deletion/deactivation in the MVP.
 
-## Como rodar do zero
+## Running from scratch
 
-Pré-requisitos: Docker + Docker Compose, PHP 8.2 + Composer, Node 20+.
+Prerequisites: Docker + Docker Compose, PHP 8.2 + Composer, Node 20+.
 
-### 1. Banco (MySQL 8)
+### 1. Database (MySQL 8)
 
 ```bash
-cp .env.example .env   # opcional: o compose já tem defaults
+cp .env.example .env   # optional: compose already has defaults
 docker compose up -d db
-docker compose ps      # aguarde STATUS "healthy"
+docker compose ps      # wait for STATUS "healthy"
 ```
 
-> A porta padrão do host é **3308** para não conflitar com um MySQL do sistema na
-> 3306. Se a 3306 estiver livre, ajuste `DB_PORT` no `.env` da raiz **e** em
+> The default host port is **3308** to avoid conflicting with a system MySQL on
+> 3306. If 3306 is free, adjust `DB_PORT` in the root `.env` **and** in
 > `api/.env`.
 
 ### 2. API (Laravel)
@@ -112,7 +114,7 @@ php artisan migrate --seed
 php artisan serve
 ```
 
-Verificação:
+Check:
 
 ```bash
 curl http://localhost:8000/api/health
@@ -128,143 +130,146 @@ npm install
 npm run dev
 ```
 
-Abra http://localhost:5173. A API padrão é `http://localhost:8000/api`
+Open http://localhost:5173. The default API is `http://localhost:8000/api`
 (`VITE_API_URL`).
 
-### Credenciais de demonstração
+### Demo credentials
 
-O seed só roda em `local` com `SEED_DEMO=true` (padrão do `.env.example`):
+The seed only runs in `local` with `SEED_DEMO=true` (the `.env.example` default):
 
 - Admin: `admin@estoquepro.local` / `password`
-- Operador: `operador@estoquepro.local` / `password`
+- Operator: `operador@estoquepro.local` / `password`
 
-Para um admin fora do seed: `php artisan user:create-admin`.
+For an admin outside the seed: `php artisan user:create-admin`.
 
-## Testes e verificação
+## Tests and verification
 
-A suíte da API roda em **MySQL real** (não SQLite), no banco `estoquepro_test`,
-para exercitar `CHECK`, `lockForUpdate` e a colação do banco. O container cria
-`estoquepro_test` no primeiro start via `docker/mysql/init/`.
+The API suite runs on **real MySQL** (not SQLite), in the `estoquepro_test`
+database, to exercise `CHECK`, `lockForUpdate`, and database collation. The
+container creates `estoquepro_test` on first start via `docker/mysql/init/`.
 
 ```bash
-# primeira vez, ou após alterar docker/mysql/init/ (recria o volume):
-# ATENÇÃO: down -v apaga os dados locais
+# first time, or after changing docker/mysql/init/ (recreates the volume):
+# WARNING: down -v deletes local data
 docker compose down -v
 docker compose up -d db
 docker compose ps   # healthy
 
-cd api && php artisan test   # 129 testes / 681 asserções
+cd api && php artisan test   # 129 tests / 681 assertions
 cd api && php artisan stock:reconcile
 cd web && npm run build
 cd web && npm run lint
 ```
 
-Concorrência real (duas conexões disputando o mesmo produto):
+Real concurrency (two connections competing for the same product):
 
 ```bash
-scripts/stock-concurrency.sh   # 5 iterações; espera 1 sucesso + 1 SALDO_INSUFICIENTE
+scripts/stock-concurrency.sh   # 5 iterations; expects 1 success + 1 SALDO_INSUFICIENTE
 ```
 
-O harness usa o banco descartável `estoquepro_concurrency` e não toca em
-`estoquepro`/`estoquepro_test`. Opções: `ITERATIONS=10`, `KEEP_DB=1`.
+The harness uses the disposable `estoquepro_concurrency` database and does not
+touch `estoquepro`/`estoquepro_test`. Options: `ITERATIONS=10`, `KEEP_DB=1`.
 
-## Segurança
+## Security
 
-- Login com **rate limit** de 5 tentativas por 15 minutos por e-mail + IP; excedeu,
-  responde `429` com `Retry-After`.
-- Respostas com `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` e
-  `Referrer-Policy: no-referrer`; HSTS em HTTPS.
-- CSV com escaping RFC 4180 e sanitização de fórmula apenas em texto.
-- `composer audit` sem advisories; `.env`/`vendor`/`node_modules` fora do Git.
-- Pendências de decisão de produto: expiração de tokens Sanctum e guarda de
-  "último admin" (não alteradas no hardening).
+- Login **rate limit** of 5 attempts per 15 minutes per email + IP; beyond that,
+  responds `429` with `Retry-After`.
+- Responses with `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, and
+  `Referrer-Policy: no-referrer`; HSTS over HTTPS.
+- CSV with RFC 4180 escaping and formula sanitization on text only.
+- `composer audit` with no advisories; `.env`/`vendor`/`node_modules` outside Git.
+- Pending product decisions: Sanctum token expiration and the "last admin"
+  guard (unchanged in the hardening).
 
-## Reconciliação de estoque
+## Stock reconciliation
 
-`products.stock_balance` é um cache do saldo real. O comando compara esse cache
-com a soma das movimentações (`entrada` soma, `saida` subtrai):
+`products.stock_balance` is a cache of the real balance. The command compares
+that cache with the sum of movements (`entrada` adds, `saida` subtracts):
 
 ```bash
 cd api
-php artisan stock:reconcile        # audita; exit 1 se houver divergência
-php artisan stock:reconcile --fix  # corrige o cache; exit 0
+php artisan stock:reconcile        # audits; exit 1 if there is a divergence
+php artisan stock:reconcile --fix  # fixes the cache; exit 0
 ```
 
-O `--fix` corrige **apenas o cache**, em transação com lock; não cria, apaga nem
-altera movimentações. Se a divergência vier de movimentação faltante/duplicada,
-ajuste o histórico antes: o comando não inventa movimentos.
+`--fix` corrects **only the cache**, in a locked transaction; it does not create,
+delete, or change movements. If the divergence comes from a missing/duplicated
+movement, fix the history first: the command does not invent movements.
 
-## Relatórios e CSV seguro
+## Reports and safe CSV
 
-Quatro endpoints autenticados (admin e operador):
+Four authenticated endpoints (admin and operator):
 
-- `GET /api/reports/stock-position` — posição atual; filtros `q`, `category_id`,
-  `include_inactive`.
-- `GET /api/reports/movements` — movimentações; `from`/`to` obrigatórios
-  (`YYYY-MM-DD`), filtros `product_id`, `type` e `user_id`.
-- `GET /api/reports/below-min` — ativos com saldo menor ou igual ao mínimo.
-- `GET /api/reports/top-exits` — mais saídas líquidas do mês; `month` (`YYYY-MM`,
-  padrão atual) e `limit` (1–50, padrão 10).
+- `GET /api/reports/stock-position` — current position; filters `q`,
+  `category_id`, `include_inactive`.
+- `GET /api/reports/movements` — movements; `from`/`to` required
+  (`YYYY-MM-DD`), filters `product_id`, `type`, and `user_id`.
+- `GET /api/reports/below-min` — active products with balance less than or equal
+  to the minimum.
+- `GET /api/reports/top-exits` — top net stock-outs of the month; `month`
+  (`YYYY-MM`, defaults to current) and `limit` (1–50, default 10).
 
-Os três primeiros são paginados em 20 no JSON. `format=csv` baixa o relatório
-**completo, sem paginação**, com os mesmos filtros: UTF-8 com BOM (`EF BB BF`),
-separador `;`, CRLF, cabeçalho pt-BR, datas `DD/MM/AAAA HH:MM` no fuso da
-aplicação e dinheiro `12,34`. O nome do arquivo vem em `Content-Disposition`
-(ex.: `posicao-estoque-2026-12-09.csv`).
+The first three are paginated by 20 in JSON. `format=csv` downloads the
+**complete, unpaginated** report with the same filters: UTF-8 with BOM
+(`EF BB BF`), `;` separator, CRLF, pt-BR header, dates `DD/MM/YYYY HH:MM` in the
+application timezone, and money as `12,34`. The file name comes in
+`Content-Disposition` (e.g. `posicao-estoque-2026-12-09.csv`).
 
-Células de texto iniciadas por `=`, `+`, `-` ou `@` recebem apóstrofo (`'`) para
-evitar injeção de fórmula em planilhas; números negativos (ex.: `-2`) permanecem
-numéricos. Campos com `;`, aspas ou quebra de linha seguem RFC 4180. O CSV é
-emitido em streaming, em chunks de 500 linhas, com eager loading por chunk.
+Text cells starting with `=`, `+`, `-`, or `@` get an apostrophe (`'`) to avoid
+spreadsheet formula injection; negative numbers (e.g. `-2`) stay numeric. Fields
+with `;`, quotes, or line breaks follow RFC 4180. The CSV is streamed in chunks
+of 500 rows, with eager loading per chunk.
 
-## Arquitetura e decisões
+## Architecture and decisions
 
-- **Monorepo:** `api/` (Laravel) e `web/` (React); a API é a fronteira de contrato.
-- **Saldo:** `SUM(movimentações)` é a fonte da verdade; `products.stock_balance` é
-  cache atualizado na mesma transação com `lockForUpdate`. `stock:reconcile`
-  audita e corrige o cache.
-- **Imutabilidade:** movimentações não têm update/delete; correção só por estorno
-  integral referenciando a original (`reversal_of_id` único). O model bloqueia
+- **Monorepo:** `api/` (Laravel) and `web/` (React); the API is the contract
+  boundary.
+- **Balance:** `SUM(movements)` is the source of truth;
+  `products.stock_balance` is a cache updated in the same transaction with
+  `lockForUpdate`. `stock:reconcile` audits and fixes the cache.
+- **Immutability:** movements have no update/delete; corrections only via full
+  reversal referencing the original (unique `reversal_of_id`). The model blocks
   `updating`/`deleting`.
-- **Dinheiro em centavos:** inteiros no banco/API; conversão para R$ só na borda.
-- **Timezone:** `APP_TIMEZONE=America/Fortaleza` para exibição/período;
-  `DB_TIMEZONE=-03:00` na conexão para que `TIMESTAMP` armazene UTC internamente.
-- **CSV:** BOM, `;`, CRLF, escaping RFC 4180 e sanitização de fórmula apenas em
-  texto.
-- **Testes:** suíte em MySQL real, com smoke de `CHECK`, concorrência,
-  reconciliação e bordas de autorização/segurança.
-- **Hardening:** throttle de login, headers defensivos, seeders via `config()`
-  com guard `local`, busca com wildcards literais e CSV em streaming.
+- **Money in cents:** integers in the database/API; conversion to R$ only at the
+  edge.
+- **Timezone:** `APP_TIMEZONE=America/Fortaleza` for display/period;
+  `DB_TIMEZONE=-03:00` on the connection so `TIMESTAMP` stores UTC internally.
+- **CSV:** BOM, `;`, CRLF, RFC 4180 escaping, and formula sanitization on text
+  only.
+- **Tests:** suite on real MySQL, with smoke tests for `CHECK`, concurrency,
+  reconciliation, and authorization/security edges.
+- **Hardening:** login throttle, defensive headers, seeders via `config()` with
+  a `local` guard, search with literal wildcards, and streaming CSV.
 
-## Limitações e próximos passos
+## Limitations and next steps
 
-- **Deploy público:** web em https://estoquepro-web.vercel.app · API em https://api-production-0bc46381.up.railway.app (Railway + MySQL gerenciado). Login demo: `admin@estoquepro.local` / `password` (admin) e `operador@estoquepro.local` / `password` (operador).
-- Sem e-mail/WhatsApp/notificações externas; sem leitor de código de barras.
-- Um único almoxarifado/loja; sem transferência entre depósitos.
-- Sem estorno parcial, histórico completo de preços ou exclusão/inativação de
-  usuário.
-- Sem expiração automática de token e sem trava de "último admin" (decisões de
-  produto pendentes).
-- Próximos passos possíveis: deploy (API + SPA + MySQL gerenciado), CI, múltiplos
-  depósitos e notificações.
+- **Public deploy:** web at https://estoquepro-web.vercel.app · API at https://api-production-0bc46381.up.railway.app (Railway + managed MySQL). Demo login: `admin@estoquepro.local` / `password` (admin) and `operador@estoquepro.local` / `password` (operator).
+- No email/WhatsApp/external notifications; no barcode reader.
+- Single warehouse/store; no transfers between warehouses.
+- No partial reversal, full price history, or user deletion/deactivation.
+- No automatic token expiration and no "last admin" lock (pending product
+  decisions).
+- Possible next steps: deploy (API + SPA + managed MySQL), CI, multiple
+  warehouses, and notifications.
 
-## Especificação
+## Specification
 
-A fonte de verdade do escopo está em [`.specs/`](.specs/):
+The source of truth for scope is in [`.specs/`](.specs/):
 
 - [`.specs/project/PROJECT.md`](.specs/project/PROJECT.md)
 - [`.specs/project/ROADMAP.md`](.specs/project/ROADMAP.md)
-- [`.specs/features/mvp/spec.md`](.specs/features/mvp/spec.md) — RN2.1–RN2.10 com critérios de aceite
+- [`.specs/features/mvp/spec.md`](.specs/features/mvp/spec.md) — RN2.1–RN2.10 with acceptance criteria
 - [`.specs/features/mvp/design.md`](.specs/features/mvp/design.md)
 - [`.specs/features/mvp/tasks.md`](.specs/features/mvp/tasks.md)
 
 ## Status
 
-**M8 — concluído (2026-12-09).** MVP funcional com autenticação/papéis, catálogo,
-movimentações auditáveis, alertas/dashboard, quatro relatórios com CSV seguro,
-gestão de usuários e documentação.
-**Pós-M8:** hardening de API (throttle, headers, CSV em streaming, seeders
-isolados) com 129 testes/681 asserções.
-**Redesign “Balcão em Ordem” (2026-12-10):** shell operacional, navegação mobile
-com drawer, hierarquia de estoque e microcopy revisada; capturas reais
-autenticadas em 1440/768/390. Deploy público ativo (web + API — ver links nas Limitações).
+**M8 — done (2026-12-09).** Functional MVP with authentication/roles, catalog,
+auditable movements, alerts/dashboard, four reports with safe CSV, user
+management, and documentation.
+**Post-M8:** API hardening (throttle, headers, streaming CSV, isolated seeders)
+with 129 tests/681 assertions.
+**"Balcão em Ordem" redesign (2026-12-10):** operational shell, mobile navigation
+with drawer, inventory hierarchy, and revised microcopy; real authenticated
+screenshots at 1440/768/390. Public deploy live (web + API — see links under
+Limitations).
